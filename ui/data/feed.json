@@ -1,0 +1,1215 @@
+{
+  "source": "https://github.blog/changelog/feed/",
+  "fetchedAt": "2026-12-03T19:21:47.223Z",
+  "items": [
+    {
+      "id": "/changelog/2026-12-03-sha-256-git-repositories-are-now-in-public-preview",
+      "title": "SHA-256 Git repositories are now in public preview",
+      "link": "https://github.blog/changelog/2026-12-03-sha-256-git-repositories-are-now-in-public-preview/",
+      "date": "2026-12-03T17:11:20.000Z",
+      "type": "Release",
+      "labels": [
+        "Collaboration Tools"
+      ],
+      "summary": "Support for Git repositories that use SHA-256 is now available in public preview on github.com and GitHub Enterprise Cloud with data residency, giving you a more secure alternative to SHA-1 for new r…",
+      "modules": []
+    },
+    {
+      "id": "/changelog/2026-12-02-per-model-token-breakdown-in-the-ai-usage-rest-api",
+      "title": "Per-model token breakdown in the AI usage REST API",
+      "link": "https://github.blog/changelog/2026-12-02-per-model-token-breakdown-in-the-ai-usage-rest-api/",
+      "date": "2026-12-02T18:22:05.000Z",
+      "type": "Improvement",
+      "labels": [
+        "Copilot",
+        "Account Management"
+      ],
+      "summary": "You can now get a per-model breakdown of the tokens behind your AI credits from the GitHub REST API. The following AI credit usage endpoints return token counts:",
+      "modules": [
+        "copilot",
+        "billing"
+      ]
+    },
+    {
+      "id": "/changelog/2026-12-02-billing-usage-report-api-limited-to-the-past-24-months",
+      "title": "Billing usage report API limited to the past 24 months",
+      "link": "https://github.blog/changelog/2026-12-02-billing-usage-report-api-limited-to-the-past-24-months/",
+      "date": "2026-12-02T16:31:54.000Z",
+      "type": "Announcement",
+      "labels": [
+        "Account Management",
+        "Enterprise Management Tools"
+      ],
+      "summary": "Starting January 1, 2027, the Get billing usage report REST API endpoints return only data from the past 24 months. This matches the retention of the other billing usage report endpoints, such as the…",
+      "modules": [
+        "billing",
+        "audit"
+      ]
+    },
+    {
+      "id": "/changelog/2026-12-02-usage-reports-now-include-a-user-id-column",
+      "title": "Usage reports now include a user ID column",
+      "link": "https://github.blog/changelog/2026-12-02-usage-reports-now-include-a-user-id-column/",
+      "date": "2026-12-02T16:07:21.000Z",
+      "type": "Improvement",
+      "labels": [
+        "Account Management",
+        "Enterprise Management Tools"
+      ],
+      "summary": "Usage reports that include a username column now include a user_id column next to it. The column contains the ID of the account that generated the usage, including bot accounts, and it's empty for us…",
+      "modules": [
+        "billing"
+      ]
+    },
+    {
+      "id": "/changelog/2026-12-02-github-actions-will-block-pull-request-target-by-default-in-affected-public-repo",
+      "title": "pull_request_target enforcement begins December 2",
+      "link": "https://github.blog/changelog/2026-12-02-github-actions-will-block-pull-request-target-by-default-in-affected-public-repo/",
+      "date": "2026-12-02T13:44:10.000Z",
+      "type": "Retired",
+      "labels": [
+        "Actions"
+      ],
+      "summary": "Starting Wednesday, December 2, 2026, GitHub Actions will block pull_request_target workflows by default in affected public repositories unless an applicable GitHub Actions event policy explicitly al…",
+      "modules": [
+        "actions",
+        "policies"
+      ]
+    },
+    {
+      "id": "/changelog/2026-12-01-deprecation-of-org-model-targeting-rules-preview",
+      "title": "Targeted organization model rules are closing down",
+      "link": "https://github.blog/changelog/2026-12-01-deprecation-of-org-model-targeting-rules-preview/",
+      "date": "2026-12-01T22:10:45.000Z",
+      "type": "Retired",
+      "labels": [
+        "Enterprise Management Tools",
+        "Copilot"
+      ],
+      "summary": "We are closing down the preview of targeted organization model rules for Copilot Business and Copilot Enterprise on github.com and GHE.com. Support for Copilot targeted model rules ends on January 12…",
+      "modules": [
+        "copilot"
+      ]
+    },
+    {
+      "id": "/changelog/2026-12-01-upcoming-github-platform-updates-to-protect-the-customer-experience",
+      "title": "Upcoming GitHub platform limits protect the customer experience",
+      "link": "https://github.blog/changelog/2026-12-01-upcoming-github-platform-updates-to-protect-the-customer-experience/",
+      "date": "2026-12-01T21:10:28.000Z",
+      "type": "Release",
+      "labels": [
+        "Platform Governance",
+        "Enterprise Management Tools"
+      ],
+      "summary": "Starting January 5, 2027, GitHub will introduce platform limits for key enterprise and organization capabilities. These limits are intended to help maintain platform stability, availability, and perf…",
+      "modules": [
+        "policies"
+      ]
+    },
+    {
+      "id": "/changelog/2026-12-01-a-rebuilt-command-palette-is-now-generally-available",
+      "title": "The GitHub command palette, rebuilt",
+      "link": "https://github.blog/changelog/2026-12-01-a-rebuilt-command-palette-is-now-generally-available/",
+      "date": "2026-12-01T20:08:10.000Z",
+      "type": "Release",
+      "labels": [
+        "Ecosystem and Accessibility"
+      ],
+      "summary": "GitHub's command palette has been rebuilt from the ground up, and it's now generally available. After five years in feature preview, the rebuilt palette brings keyboard-first navigation and search to…",
+      "modules": []
+    },
+    {
+      "id": "/changelog/2026-11-30-deprecating-redirect-uri-fragments-for-oauth-and-github-apps",
+      "title": "Deprecating redirect URI fragments for OAuth and GitHub Apps",
+      "link": "https://github.blog/changelog/2026-11-30-deprecating-redirect-uri-fragments-for-oauth-and-github-apps/",
+      "date": "2026-11-30T23:04:03.000Z",
+      "type": "Retired",
+      "labels": [
+        "Application Security"
+      ],
+      "summary": "Starting February 1, 2027, GitHub will reject OAuth authorization requests that use a redirect URI containing a URL fragment. If your app’s callback URL includes a fragment, remove it now to avoid di…",
+      "modules": [
+        "roles",
+        "ghas"
+      ]
+    },
+    {
+      "id": "/changelog/2026-11-30-claude-opus-4-8-fast-deprecated-on-november-30-2026",
+      "title": "Claude Opus 4.8 (fast) deprecated on November 30, 2026",
+      "link": "https://github.blog/changelog/2026-11-30-claude-opus-4-8-fast-deprecated-on-november-30-2026/",
+      "date": "2026-11-30T21:12:27.000Z",
+      "type": "Retired",
+      "labels": [
+        "Copilot"
+      ],
+      "summary": "As of today, November 30, 2026, we have deprecated Claude Opus 4.8 (fast) across all GitHub Copilot experiences (including Copilot Chat, inline edits, ask and agent modes, and code completions).",
+      "modules": [
+        "copilot"
+      ]
+    },
+    {
+      "id": "/changelog/2026-11-30-automation-and-more-in-github-copilot-for-jetbrains",
+      "title": "Automation and more in GitHub Copilot for JetBrains",
+      "link": "https://github.blog/changelog/2026-11-30-automation-and-more-in-github-copilot-for-jetbrains/",
+      "date": "2026-11-30T19:59:59.000Z",
+      "type": "Improvement",
+      "labels": [],
+      "summary": "This update brings automation, more model options, and expanded change review to GitHub Copilot for JetBrains. It also makes settings easier to navigate and chat sessions more reliable.",
+      "modules": [
+        "copilot"
+      ]
+    },
+    {
+      "id": "/changelog/2026-11-30-github-code-quality-enablement-and-disablement-fixes",
+      "title": "GitHub Code Quality enablement and disablement fixes",
+      "link": "https://github.blog/changelog/2026-11-30-github-code-quality-enablement-and-disablement-fixes/",
+      "date": "2026-11-30T19:41:45.000Z",
+      "type": "Improvement",
+      "labels": [],
+      "summary": "We’ve fixed bugs that prevented your organization-level GitHub Code Quality settings from consistently taking effect across repositories. These bugs could leave Code Quality running and incurring cha…",
+      "modules": [
+        "ghas"
+      ]
+    },
+    {
+      "id": "/changelog/2026-11-30-npm-batch-approval-releases-for-staged-packages",
+      "title": "npm batch approval releases for staged packages",
+      "link": "https://github.blog/changelog/2026-11-30-npm-batch-approval-releases-for-staged-packages/",
+      "date": "2026-11-30T17:36:51.000Z",
+      "type": "Improvement",
+      "labels": [],
+      "summary": "npm’s Staged Publishing Plans let package maintainers bundle multiple staged versions—up to one version per package—into a single grouped batch and release them together under one two-factor authenti…",
+      "modules": [
+        "ghas"
+      ]
+    },
+    {
+      "id": "/changelog/2026-11-25-copilot-code-review-billing-will-default-to-the-organization",
+      "title": "Copilot code review billing will default to the organization",
+      "link": "https://github.blog/changelog/2026-11-25-copilot-code-review-billing-will-default-to-the-organization/",
+      "date": "2026-11-25T22:18:03.000Z",
+      "type": "Improvement",
+      "labels": [],
+      "summary": "If you haven’t chosen how to bill Copilot code review for members with a Copilot license, those reviews will be billed to your organization starting December 30, 2026. To keep billing unchanged, sele…",
+      "modules": [
+        "billing",
+        "copilot"
+      ]
+    },
+    {
+      "id": "/changelog/2026-11-24-more-predictable-notifications-on-github-com",
+      "title": "More predictable notifications on GitHub.com",
+      "link": "https://github.blog/changelog/2026-11-24-more-predictable-notifications-on-github-com/",
+      "date": "2026-11-24T16:40:59.000Z",
+      "type": "Improvement",
+      "labels": [],
+      "summary": "Starting December 1, 2026, we’re migrating notifications on GitHub.com over the course of a week to make subscriptions more predictable, correct unexpected behavior, and support the growing scale of…",
+      "modules": []
+    },
+    {
+      "id": "/changelog/2026-11-23-issue-statuses-and-repository-boards-are-in-public-preview",
+      "title": "Issue statuses and repository boards are in public preview",
+      "link": "https://github.blog/changelog/2026-11-23-issue-statuses-and-repository-boards-are-in-public-preview/",
+      "date": "2026-11-23T20:37:11.000Z",
+      "type": "Release",
+      "labels": [],
+      "summary": "Open or closed doesn’t always tell you where an issue stands. You can now use more specific statuses to give your team and agents shared context about what’s in flight and what to work on next, then…",
+      "modules": []
+    },
+    {
+      "id": "/changelog/2026-11-23-secret-scanning-reduces-false-positives-for-slack",
+      "title": "Secret scanning reduces false positives for Slack",
+      "link": "https://github.blog/changelog/2026-11-23-secret-scanning-reduces-false-positives-for-slack/",
+      "date": "2026-11-23T18:32:59.000Z",
+      "type": "Improvement",
+      "labels": [],
+      "summary": "Secret scanning now reduces false-positive detections for Slack secrets.",
+      "modules": [
+        "ghas"
+      ]
+    },
+    {
+      "id": "/changelog/2026-11-23-code-coverage-uploads-now-flag-invalid-report-formats",
+      "title": "Code coverage uploads now flag invalid report formats",
+      "link": "https://github.blog/changelog/2026-11-23-code-coverage-uploads-now-flag-invalid-report-formats/",
+      "date": "2026-11-23T15:28:36.000Z",
+      "type": "Improvement",
+      "labels": [],
+      "summary": "The GitHub Code Quality upload-code-coverage action now checks that your coverage report is in Cobertura XML format. If it isn’t in a supported format, the upload step fails and the Actions log shows…",
+      "modules": []
+    },
+    {
+      "id": "/changelog/2026-11-23-usage-reports-will-include-a-user-id-column-starting-december-1",
+      "title": "Usage reports will include a user ID column starting December 1",
+      "link": "https://github.blog/changelog/2026-11-23-usage-reports-will-include-a-user-id-column-starting-december-1/",
+      "date": "2026-11-23T10:29:36.000Z",
+      "type": "Improvement",
+      "labels": [],
+      "summary": "Starting December 1, 2026, usage reports that include a username column will also include a user_id column next to it. Every column after username will move one position to the right.",
+      "modules": [
+        "billing"
+      ]
+    },
+    {
+      "id": "/changelog/2026-11-20-security-advisory-permissions-are-now-generally-available",
+      "title": "Security advisory permissions are now generally available",
+      "link": "https://github.blog/changelog/2026-11-20-security-advisory-permissions-are-now-generally-available/",
+      "date": "2026-11-20T21:49:29.000Z",
+      "type": "Release",
+      "labels": [],
+      "summary": "Organization owners can now let people work on repository security advisories, including private vulnerability reports, through custom repository roles. You no longer have to make them repository adm…",
+      "modules": [
+        "roles",
+        "ghas"
+      ]
+    },
+    {
+      "id": "/changelog/2026-11-20-github-enterprise-server-3-23-release-candidate",
+      "title": "GitHub Enterprise Server 3.23 release candidate",
+      "link": "https://github.blog/changelog/2026-11-20-github-enterprise-server-3-23-release-candidate/",
+      "date": "2026-11-20T20:41:26.000Z",
+      "type": "Improvement",
+      "labels": [],
+      "summary": "GitHub Enterprise Server (GHES) 3.23 is now available and introduces new capabilities across the platform. Here are a few highlights in the 3.23 release:",
+      "modules": [
+        "ghes"
+      ]
+    },
+    {
+      "id": "/changelog/2026-11-20-pin-your-favorite-repositories-to-your-dashboard",
+      "title": "Pin your favorite repositories to your dashboard",
+      "link": "https://github.blog/changelog/2026-11-20-pin-your-favorite-repositories-to-your-dashboard/",
+      "date": "2026-11-20T14:12:05.000Z",
+      "type": "Improvement",
+      "labels": [],
+      "summary": "Editor’s note (November 23, 2026): We have temporarily rolled back this change while we improve the experience based on user feedback.",
+      "modules": []
+    },
+    {
+      "id": "/changelog/2026-11-19-github-desktop-now-supports-multiple-accounts-per-host",
+      "title": "GitHub Desktop now supports multiple accounts per host",
+      "link": "https://github.blog/changelog/2026-11-19-github-desktop-now-supports-multiple-accounts-per-host/",
+      "date": "2026-11-20T02:06:01.000Z",
+      "type": "Improvement",
+      "labels": [],
+      "summary": "GitHub Desktop now lets you sign in with more than one account on the same host, including GitHub.com, GitHub Enterprise Server, and GHE.com. This has been one of the most requested features in the D…",
+      "modules": []
+    },
+    {
+      "id": "/changelog/2026-11-19-improvements-on-the-pull-request-overview-in-public-preview",
+      "title": "Improvements on the pull request overview in public preview",
+      "link": "https://github.blog/changelog/2026-11-19-improvements-on-the-pull-request-overview-in-public-preview/",
+      "date": "2026-11-20T00:02:21.000Z",
+      "type": "Release",
+      "labels": [],
+      "summary": "Your feedback has helped improve the new pull request Overview page since its November 5, 2026 public preview. Here’s what’s new!",
+      "modules": []
+    },
+    {
+      "id": "/changelog/2026-11-19-enterprise-live-migrations-from-azure-devops-generally-available",
+      "title": "Enterprise Live Migrations from Azure DevOps generally available",
+      "link": "https://github.blog/changelog/2026-11-19-enterprise-live-migrations-from-azure-devops-generally-available/",
+      "date": "2026-11-19T18:50:57.000Z",
+      "type": "Release",
+      "labels": [],
+      "summary": "Enterprise Live Migrations (ELM) from Azure DevOps Services to GitHub Enterprise Cloud with data residency is now generally available. You can move your repositories while your teams keep working, th…",
+      "modules": [
+        "migrate"
+      ]
+    },
+    {
+      "id": "/changelog/2026-11-19-red-hat-enterprise-linux-runner-images-now-generally-available",
+      "title": "Red Hat Enterprise Linux runner images now generally available",
+      "link": "https://github.blog/changelog/2026-11-19-red-hat-enterprise-linux-runner-images-now-generally-available/",
+      "date": "2026-11-19T18:48:46.000Z",
+      "type": "Release",
+      "labels": [],
+      "summary": "Red Hat Enterprise Linux (RHEL) 9 and RHEL 10 images for GitHub-hosted larger runners are now generally available. Originally introduced in public preview in June 2026 in partnership with Red Hat, th…",
+      "modules": [
+        "actions"
+      ]
+    },
+    {
+      "id": "/changelog/2026-11-19-s3-audit-log-streaming-with-openid-connect-expands-to-ghe-com",
+      "title": "S3 audit log streaming with OpenID Connect expands to GHE.com",
+      "link": "https://github.blog/changelog/2026-11-19-s3-audit-log-streaming-with-openid-connect-expands-to-ghe-com/",
+      "date": "2026-11-19T08:27:16.000Z",
+      "type": "Improvement",
+      "labels": [],
+      "summary": "You can now stream enterprise audit logs to Amazon S3 using OpenID Connect (OIDC) on GitHub Enterprise Cloud with data residency (GHE.com). This extends the existing github.com capability, letting yo…",
+      "modules": [
+        "audit",
+        "deploy"
+      ]
+    },
+    {
+      "id": "/changelog/2026-11-18-wait-for-pull-request-events-with-github-cli",
+      "title": "Wait for pull request events with GitHub CLI",
+      "link": "https://github.blog/changelog/2026-11-18-wait-for-pull-request-events-with-github-cli/",
+      "date": "2026-11-19T00:00:13.000Z",
+      "type": "Improvement",
+      "labels": [],
+      "summary": "GitHub CLI now supports GitHub Event Streams. With gh v2.105.0, you and your agents can wait for a pull request to change with a single command instead of polling it in a loop.",
+      "modules": []
+    },
+    {
+      "id": "/changelog/2026-11-18-connect-supabase-box-calendly-and-more-to-copilot",
+      "title": "Connect Supabase, Box, Calendly, and more to Copilot",
+      "link": "https://github.blog/changelog/2026-11-18-connect-supabase-box-calendly-and-more-to-copilot/",
+      "date": "2026-11-18T22:04:50.000Z",
+      "type": "Improvement",
+      "labels": [],
+      "summary": "You can now connect eight more services to Copilot using GitHub-verified MCP servers, or connectors, available in public preview. They join more than 25 services you can already connect, like Slack,…",
+      "modules": [
+        "copilot"
+      ]
+    },
+    {
+      "id": "/changelog/2026-11-18-gemini-4-neon-in-github-copilot",
+      "title": "Gemini 4 Neon in GitHub Copilot",
+      "link": "https://github.blog/changelog/2026-11-18-gemini-4-neon-in-github-copilot/",
+      "date": "2026-11-18T21:49:21.000Z",
+      "type": "Improvement",
+      "labels": [],
+      "summary": "Gemini 4 Neon is now generally available in GitHub Copilot. It is designed for agentic coding, multistep tool use, and knowledge work. According to Google, Gemini 4 Neon delivers quality close to Gem…",
+      "modules": [
+        "copilot"
+      ]
+    },
+    {
+      "id": "/changelog/2026-11-18-security-risk-assessments-run-automatically-on-github-team",
+      "title": "Security risk assessments run automatically on GitHub Team",
+      "link": "https://github.blog/changelog/2026-11-18-security-risk-assessments-run-automatically-on-github-team/",
+      "date": "2026-11-18T16:54:26.000Z",
+      "type": "Improvement",
+      "labels": [],
+      "summary": "GitHub security risk assessments now run automatically for organizations on GitHub Team. Organization admins and security managers can review findings from the free assessments to identify exposed cr…",
+      "modules": [
+        "ghas"
+      ]
+    },
+    {
+      "id": "/changelog/2026-11-18-customize-github-copilot-for-your-team",
+      "title": "Customize GitHub Copilot for your team",
+      "link": "https://github.blog/changelog/2026-11-18-customize-github-copilot-for-your-team/",
+      "date": "2026-11-18T16:00:13.000Z",
+      "type": "Improvement",
+      "labels": [],
+      "summary": "You can now share the GitHub Copilot plugins your team relies on without asking every member to repeat the same setup. Team customizations are generally available for organization teams.",
+      "modules": [
+        "copilot"
+      ]
+    },
+    {
+      "id": "/changelog/2026-11-17-openais-gpt-6-2-astra-and-gpt-6-2-sol-now-available",
+      "title": "OpenAI’s GPT-6.2 Astra and GPT-6.2 Sol now available",
+      "link": "https://github.blog/changelog/2026-11-17-openais-gpt-6-2-astra-and-gpt-6-2-sol-now-available/",
+      "date": "2026-11-17T20:20:29.000Z",
+      "type": "Release",
+      "labels": [],
+      "summary": "OpenAI’s GPT-6.2 Astra and GPT-6.2 Sol are now generally available in GitHub Copilot. Both models are designed for agentic coding and code review, with stronger coding judgment than earlier GPT-6 mod…",
+      "modules": [
+        "copilot"
+      ]
+    },
+    {
+      "id": "/changelog/2026-11-17-github-copilot-fusion-updates-more-availability-benchmarks-and-models",
+      "title": "GitHub Copilot Fusion updates: more availability, benchmarks, and models",
+      "link": "https://github.blog/changelog/2026-11-17-github-copilot-fusion-updates-more-availability-benchmarks-and-models/",
+      "date": "2026-11-17T18:04:48.000Z",
+      "type": "Improvement",
+      "labels": [],
+      "summary": "Today, we’re expanding GitHub Copilot Fusion with new models, available on more Copilot surfaces, and results on two public Terminal-Bench leaderboards, giving you more ways to use Fusion and compare…",
+      "modules": [
+        "copilot"
+      ]
+    },
+    {
+      "id": "/changelog/2026-11-17-github-copilot-app-microsoft-ignite-releases",
+      "title": "GitHub Copilot app, Microsoft Ignite releases",
+      "link": "https://github.blog/changelog/2026-11-17-github-copilot-app-microsoft-ignite-releases/",
+      "date": "2026-11-17T18:03:42.000Z",
+      "type": "Improvement",
+      "labels": [],
+      "summary": "Copilot is most useful when it can work where you do. The GitHub Copilot app now supports your Azure DevOps repositories, your GitHub Enterprise Server instance, and the browser you’re already signed…",
+      "modules": [
+        "copilot"
+      ]
+    },
+    {
+      "id": "/changelog/2026-11-17-copilot-code-review-adaptive-effort-secret-detection-and-more",
+      "title": "Copilot code review: Adaptive effort, secret detection, and more",
+      "link": "https://github.blog/changelog/2026-11-17-copilot-code-review-adaptive-effort-secret-detection-and-more/",
+      "date": "2026-11-17T18:02:05.000Z",
+      "type": "Improvement",
+      "labels": [],
+      "summary": "GitHub Copilot code review now helps you catch more issues earlier, with less effort. Adaptive matches review depth to each pull request, so routine changes get a quick pass and risky changes get a d…",
+      "modules": [
+        "copilot"
+      ]
+    },
+    {
+      "id": "/changelog/2026-11-17-mai-code-2-and-mai-code-2-flash-in-github-copilot",
+      "title": "MAI Code 2 and MAI Code 2 Flash in GitHub Copilot",
+      "link": "https://github.blog/changelog/2026-11-17-mai-code-2-and-mai-code-2-flash-in-github-copilot/",
+      "date": "2026-11-17T18:01:45.000Z",
+      "type": "Improvement",
+      "labels": [],
+      "summary": "The next generation of Microsoft AI (MAI) coding models has arrived in GitHub Copilot. Introducing MAI Code 2 and MAI Code 2 Flash, two new models that represent a major step forward for the MAI-Code…",
+      "modules": [
+        "copilot"
+      ]
+    },
+    {
+      "id": "/changelog/2026-11-17-github-copilot-in-jetbrains-ignite-releases",
+      "title": "GitHub Copilot in JetBrains, Ignite releases",
+      "link": "https://github.blog/changelog/2026-11-17-github-copilot-in-jetbrains-ignite-releases/",
+      "date": "2026-11-17T18:00:59.000Z",
+      "type": "Improvement",
+      "labels": [],
+      "summary": "This update brings remote access, on-device voice dictation, and browser use controls to GitHub Copilot for JetBrains. Copilot users in JetBrains IDEs also get context usage shortcuts, historical dif…",
+      "modules": [
+        "copilot"
+      ]
+    },
+    {
+      "id": "/changelog/2026-11-17-monitor-github-copilot-activity-through-microsoft-agent-365",
+      "title": "Monitor GitHub Copilot activity through Microsoft Agent 365",
+      "link": "https://github.blog/changelog/2026-11-17-monitor-github-copilot-activity-through-microsoft-agent-365/",
+      "date": "2026-11-17T18:00:59.000Z",
+      "type": "Improvement",
+      "labels": [],
+      "summary": "Enterprises can now stream GitHub Copilot agent activity directly into Microsoft Agent 365. This lets you bring audit data from across GitHub Copilot clients into Microsoft’s agent control plane, whe…",
+      "modules": [
+        "copilot"
+      ]
+    },
+    {
+      "id": "/changelog/2026-11-17-github-copilot-cli-adds-microsoft-entra-sign-in-as-a-preview",
+      "title": "GitHub Copilot CLI adds Microsoft Entra sign-in as a preview",
+      "link": "https://github.blog/changelog/2026-11-17-github-copilot-cli-adds-microsoft-entra-sign-in-as-a-preview/",
+      "date": "2026-11-17T18:00:35.000Z",
+      "type": "Improvement",
+      "labels": [],
+      "summary": "GitHub Copilot CLI now supports Microsoft Entra authentication in public preview. You can sign in with your Microsoft Entra account to silently authenticate to a linked GitHub Enterprise Managed User…",
+      "modules": [
+        "identity",
+        "copilot"
+      ]
+    },
+    {
+      "id": "/changelog/2026-11-17-track-copilot-code-review-outcomes-in-repository-insights",
+      "title": "Track Copilot code review outcomes in Repository insights",
+      "link": "https://github.blog/changelog/2026-11-17-track-copilot-code-review-outcomes-in-repository-insights/",
+      "date": "2026-11-17T18:00:35.000Z",
+      "type": "Improvement",
+      "labels": [],
+      "summary": "You can now see how Copilot code review feedback lands in each repository. A new “Repository insights” page, the first item in a repository’s Insights tab, brings Copilot code review outcomes togethe…",
+      "modules": [
+        "copilot"
+      ]
+    },
+    {
+      "id": "/changelog/2026-11-17-github-copilot-evals-is-now-in-public-preview",
+      "title": "GitHub Copilot Evals is now in public preview",
+      "link": "https://github.blog/changelog/2026-11-17-github-copilot-evals-is-now-in-public-preview/",
+      "date": "2026-11-17T18:00:33.000Z",
+      "type": "Release",
+      "labels": [],
+      "summary": "You can now use GitHub Copilot Evals to optimize GitHub Copilot for yourself. As your prompts, models, skills, and tools change, are you still getting the most out of Copilot? Evals helps you answer…",
+      "modules": [
+        "copilot"
+      ]
+    },
+    {
+      "id": "/changelog/2026-11-17-secret-scanning-on-demand-for-developers-and-agents",
+      "title": "Secret scanning on demand for developers and agents",
+      "link": "https://github.blog/changelog/2026-11-17-secret-scanning-on-demand-for-developers-and-agents/",
+      "date": "2026-11-17T18:00:30.000Z",
+      "type": "Improvement",
+      "labels": [],
+      "summary": "Secret scanning should keep pace with the way you build software, whether you write code yourself or work with an AI agent. Copilot’s security review specialist now runs GitHub secret scanning, so de…",
+      "modules": [
+        "ghas",
+        "copilot"
+      ]
+    },
+    {
+      "id": "/changelog/2026-11-17-github-copilot-benchmarks-site-adds-harness-comparisons",
+      "title": "GitHub Copilot benchmarks site adds harness comparisons",
+      "link": "https://github.blog/changelog/2026-11-17-github-copilot-benchmarks-site-adds-harness-comparisons/",
+      "date": "2026-11-17T18:00:22.000Z",
+      "type": "Improvement",
+      "labels": [],
+      "summary": "GitHub Copilot benchmarks now includes Terminal-Bench-Science 0.1 and adds a new view that compares agent harnesses, both available in public preview. The site compares models in the GitHub Copilot a…",
+      "modules": [
+        "copilot"
+      ]
+    },
+    {
+      "id": "/changelog/2026-11-17-github-event-streams-is-now-in-preview",
+      "title": "GitHub Event Streams is now in preview",
+      "link": "https://github.blog/changelog/2026-11-17-github-event-streams-is-now-in-preview/",
+      "date": "2026-11-17T18:00:18.000Z",
+      "type": "Improvement",
+      "labels": [],
+      "summary": "GitHub is now a real-time coordination layer between developers, agents, and automation.",
+      "modules": [
+        "audit"
+      ]
+    },
+    {
+      "id": "/changelog/2026-11-17-upcoming-deprecation-of-mai-code-1-1-flash-in-december",
+      "title": "Upcoming deprecation of MAI-Code-1.1-Flash in December",
+      "link": "https://github.blog/changelog/2026-11-17-upcoming-deprecation-of-mai-code-1-1-flash-in-december/",
+      "date": "2026-11-17T18:00:06.000Z",
+      "type": "Retired",
+      "labels": [],
+      "summary": "With the launch of MAI Code 2 Flash, we will deprecate MAI-Code-1.1-Flash cloud model across all GitHub Copilot experiences on December 18, 2026:",
+      "modules": [
+        "copilot"
+      ]
+    },
+    {
+      "id": "/changelog/2026-11-17-let-github-copilot-interact-with-your-browser",
+      "title": "Let GitHub Copilot interact with your browser",
+      "link": "https://github.blog/changelog/2026-11-17-let-github-copilot-interact-with-your-browser/",
+      "date": "2026-11-17T18:00:00.000Z",
+      "type": "Improvement",
+      "labels": [],
+      "summary": "Paired with the GitHub Copilot Chrome extension, browser use is now available in public preview in GitHub Copilot CLI, GitHub Copilot app, VS Code and JetBrains. This is part of our ongoing effort to…",
+      "modules": [
+        "copilot"
+      ]
+    },
+    {
+      "id": "/changelog/2026-11-16-dependabot-alert-dismissal-requests-now-last-one-year",
+      "title": "Dependabot alert dismissal requests now last one year",
+      "link": "https://github.blog/changelog/2026-11-16-dependabot-alert-dismissal-requests-now-last-one-year/",
+      "date": "2026-11-17T00:09:27.000Z",
+      "type": "Improvement",
+      "labels": [],
+      "summary": "If you use delegated alert dismissal for Dependabot, dismissal requests now stay open for one year instead of one week. Reviewers have more time to respond before a request expires and has to be resu…",
+      "modules": [
+        "ghas"
+      ]
+    },
+    {
+      "id": "/changelog/2026-11-16-github-copilot-weekly-releases-november-9",
+      "title": "GitHub Copilot weekly releases — November 9",
+      "link": "https://github.blog/changelog/2026-11-16-github-copilot-weekly-releases-november-9/",
+      "date": "2026-11-16T21:34:53.000Z",
+      "type": "Improvement",
+      "labels": [],
+      "summary": "This week, bring GitHub Enterprise Server repositories into the Copilot app and see which agent sessions need you first in VS Code. You can also try two new models, Claude Fable 5.2 and Gemini 4 Carb…",
+      "modules": [
+        "copilot"
+      ]
+    },
+    {
+      "id": "/changelog/2026-11-16-budget-limit-increased-to-40000-budgets-per-account",
+      "title": "Budget limit increased to 40,000 budgets per account",
+      "link": "https://github.blog/changelog/2026-11-16-budget-limit-increased-to-40000-budgets-per-account/",
+      "date": "2026-11-16T21:30:49.000Z",
+      "type": "Improvement",
+      "labels": [],
+      "summary": "You can now create up to 40,000 budgets per GitHub Enterprise Cloud account, up from 10,000.",
+      "modules": [
+        "billing"
+      ]
+    },
+    {
+      "id": "/changelog/2026-11-16-github-copilot-models-deprecated-on-november-16-2026",
+      "title": "GitHub Copilot models deprecated on November 16, 2026",
+      "link": "https://github.blog/changelog/2026-11-16-github-copilot-models-deprecated-on-november-16-2026/",
+      "date": "2026-11-16T20:25:20.000Z",
+      "type": "Retired",
+      "labels": [],
+      "summary": "As of today, November 16, 2026, we have deprecated the following models across most GitHub Copilot experiences (including Copilot Chat, inline edits, ask and agent modes, and code completions). Note…",
+      "modules": [
+        "copilot"
+      ]
+    },
+    {
+      "id": "/changelog/2026-11-16-control-where-github-copilot-customizations-come-from",
+      "title": "Control where GitHub Copilot customizations come from",
+      "link": "https://github.blog/changelog/2026-11-16-control-where-github-copilot-customizations-come-from/",
+      "date": "2026-11-16T19:48:33.000Z",
+      "type": "Improvement",
+      "labels": [],
+      "summary": "As an enterprise administrator, you can now require selected GitHub Copilot customizations to come from plugins or managed settings, rather than standalone user or project configuration. Combined wit…",
+      "modules": [
+        "copilot"
+      ]
+    },
+    {
+      "id": "/changelog/2026-11-16-vs-code-retires-the-local-harness-in-february-2027",
+      "title": "VS Code retires the Local harness in February 2027",
+      "link": "https://github.blog/changelog/2026-11-16-vs-code-retires-the-local-harness-in-february-2027/",
+      "date": "2026-11-16T19:22:56.000Z",
+      "type": "Retired",
+      "labels": [],
+      "summary": "Visual Studio Code 1.146 deprecates the Local harness, the older software that coordinates the model, context, and tools for GitHub Copilot agent sessions in the editor. The Local harness will be rem…",
+      "modules": [
+        "copilot"
+      ]
+    },
+    {
+      "id": "/changelog/2026-11-16-bulk-start-ai-scan-for-repositories",
+      "title": "Bulk start AI Scan for repositories",
+      "link": "https://github.blog/changelog/2026-11-16-bulk-start-ai-scan-for-repositories/",
+      "date": "2026-11-16T15:50:22.000Z",
+      "type": "Improvement",
+      "labels": [],
+      "summary": "AI Scan for repositories finds security vulnerabilities on your repository’s default branch. It covers languages CodeQL doesn’t support and finds additional issues in languages CodeQL already analyze…",
+      "modules": []
+    },
+    {
+      "id": "/changelog/2026-11-16-take-github-mobile-with-you-on-iphone-duo",
+      "title": "Take GitHub Mobile with you on iPhone Duo",
+      "link": "https://github.blog/changelog/2026-11-16-take-github-mobile-with-you-on-iphone-duo/",
+      "date": "2026-11-16T14:30:07.000Z",
+      "type": "Improvement",
+      "labels": [],
+      "summary": "GitHub Mobile now supports iPhone Duo, with a layout that adapts when unfolded and vertical tabs to help you move between key areas like Copilot, Pull Requests, Issues, and Notifications. Whether you…",
+      "modules": []
+    },
+    {
+      "id": "/changelog/2026-11-13-upcoming-deprecation-of-selected-github-copilot-models-in-december",
+      "title": "Upcoming deprecation of selected GitHub Copilot models in December",
+      "link": "https://github.blog/changelog/2026-11-13-upcoming-deprecation-of-selected-github-copilot-models-in-december/",
+      "date": "2026-11-13T20:40:05.000Z",
+      "type": "Retired",
+      "labels": [],
+      "summary": "We will deprecate the following models across all GitHub Copilot experiences (including Copilot Chat, inline edits, ask and agent modes, and code completions) on December 14, 2026:",
+      "modules": [
+        "copilot"
+      ]
+    },
+    {
+      "id": "/changelog/2026-11-13-github-enterprise-server-support-in-the-github-copilot-app",
+      "title": "GitHub Enterprise Server support in the GitHub Copilot app",
+      "link": "https://github.blog/changelog/2026-11-13-github-enterprise-server-support-in-the-github-copilot-app/",
+      "date": "2026-11-13T18:27:13.000Z",
+      "type": "Improvement",
+      "labels": [],
+      "summary": "You can now bring your work on GitHub Enterprise Server (GHES) into the GitHub Copilot app. Add your GHES account to work with remote repositories, issues, and pull requests. This feature was previou…",
+      "modules": [
+        "copilot",
+        "ghes"
+      ]
+    },
+    {
+      "id": "/changelog/2026-11-13-gemini-4-hydrogen-in-github-copilot",
+      "title": "Gemini 4 Hydrogen in GitHub Copilot",
+      "link": "https://github.blog/changelog/2026-11-13-gemini-4-hydrogen-in-github-copilot/",
+      "date": "2026-11-13T18:23:48.000Z",
+      "type": "Improvement",
+      "labels": [],
+      "summary": "Gemini 4 Hydrogen, Google’s latest Flash model, is now generally available in GitHub Copilot. It is designed for fast, efficient agentic coding, tool use, and multistep workflows, with improved instr…",
+      "modules": [
+        "copilot"
+      ]
+    },
+    {
+      "id": "/changelog/2026-11-13-manage-ai-scan-for-repositories-using-the-rest-api",
+      "title": "Manage AI Scan for repositories using the REST API",
+      "link": "https://github.blog/changelog/2026-11-13-manage-ai-scan-for-repositories-using-the-rest-api/",
+      "date": "2026-11-13T12:22:41.000Z",
+      "type": "Improvement",
+      "labels": [],
+      "summary": "You can now turn GitHub code scanning’s AI Scan for repositories on or off with the REST API at the organization and repository levels. This public preview adds a repository_scan setting to the exist…",
+      "modules": []
+    },
+    {
+      "id": "/changelog/2026-11-12-actions-for-arm32-linux-windows-retirement",
+      "title": "Actions for ARM32 Linux & Windows retirement",
+      "link": "https://github.blog/changelog/2026-11-12-actions-for-arm32-linux-windows-retirement/",
+      "date": "2026-11-12T20:59:36.000Z",
+      "type": "Retired",
+      "labels": [],
+      "summary": "GitHub Actions hosted runners will be ending support for ARM32 job execution on Windows and Linux by 8th Dec 2026. This follows our end of support for node20 where Node 24 does not support ARM32.",
+      "modules": [
+        "actions"
+      ]
+    },
+    {
+      "id": "/changelog/2026-11-12-secret-scanning-adds-a-detector-for-cloudflare",
+      "title": "Secret scanning detects Cloudflare service tokens",
+      "link": "https://github.blog/changelog/2026-11-12-secret-scanning-adds-a-detector-for-cloudflare/",
+      "date": "2026-11-12T14:38:25.000Z",
+      "type": "Improvement",
+      "labels": [],
+      "summary": "Secret scanning now detects Cloudflare service tokens.",
+      "modules": [
+        "ghas"
+      ]
+    },
+    {
+      "id": "/changelog/2026-11-12-public-monitoring-alerts-now-have-direct-links",
+      "title": "Public monitoring alerts now have direct links",
+      "link": "https://github.blog/changelog/2026-11-12-public-monitoring-alerts-now-have-direct-links/",
+      "date": "2026-11-12T14:37:38.000Z",
+      "type": "Improvement",
+      "labels": [],
+      "summary": "You can now access individual public monitoring alerts with a direct link to each alert.",
+      "modules": []
+    },
+    {
+      "id": "/changelog/2026-11-11-issue-types-and-fields-are-available-for-personal-accounts",
+      "title": "Issue types and fields are available for personal accounts",
+      "link": "https://github.blog/changelog/2026-11-11-issue-types-and-fields-are-available-for-personal-accounts/",
+      "date": "2026-11-11T17:16:46.000Z",
+      "type": "Improvement",
+      "labels": [],
+      "summary": "Issue types and issue fields are now generally available on repositories owned by personal accounts. This brings the same planning capabilities to individual developers and open source maintainers to…",
+      "modules": []
+    },
+    {
+      "id": "/changelog/2026-11-10-github-app-support-for-enterprise-copilot-seat-management",
+      "title": "GitHub App support for Enterprise Copilot seat management",
+      "link": "https://github.blog/changelog/2026-11-10-github-app-support-for-enterprise-copilot-seat-management/",
+      "date": "2026-11-11T00:10:31.000Z",
+      "type": "Improvement",
+      "labels": [],
+      "summary": "Enterprise GitHub Apps can now call the enterprise-level Copilot seat management APIs to control which users and enterprise teams are assigned Copilot seats.",
+      "modules": [
+        "licensing",
+        "roles",
+        "copilot"
+      ]
+    },
+    {
+      "id": "/changelog/2026-11-10-gemini-4-carbon-in-github-copilot",
+      "title": "Gemini 4 Carbon in GitHub Copilot",
+      "link": "https://github.blog/changelog/2026-11-10-gemini-4-carbon-in-github-copilot/",
+      "date": "2026-11-10T19:26:51.000Z",
+      "type": "Improvement",
+      "labels": [],
+      "summary": "Gemini 4 Carbon, Google’s latest model, is now generally available in GitHub Copilot. It is designed for complex coding, agentic, and reasoning tasks, with a focus on secure code generation and secur…",
+      "modules": [
+        "copilot"
+      ]
+    },
+    {
+      "id": "/changelog/2026-11-10-c-language-server-now-auto-configures-msbuild-builds",
+      "title": "C++ language server now auto-configures MSBuild builds",
+      "link": "https://github.blog/changelog/2026-11-10-c-language-server-now-auto-configures-msbuild-builds/",
+      "date": "2026-11-10T17:04:10.000Z",
+      "type": "Improvement",
+      "labels": [],
+      "summary": "The Microsoft C++ Language Server for GitHub Copilot CLI now bundles its MSBuild compile commands extractor and invokes it automatically. An agent no longer needs to discover and run a separate confi…",
+      "modules": []
+    },
+    {
+      "id": "/changelog/2026-11-10-dependabot-alerts-will-pause-on-inactive-repositories",
+      "title": "Dependabot alerts will pause on inactive repositories",
+      "link": "https://github.blog/changelog/2026-11-10-dependabot-alerts-will-pause-on-inactive-repositories/",
+      "date": "2026-11-10T14:20:05.000Z",
+      "type": "Improvement",
+      "labels": [],
+      "summary": "Starting December 8, 2026, GitHub will turn off Dependabot alerts on most repositories with no activity in the past year. Their existing alerts are archived, not deleted, and you can restore them at…",
+      "modules": [
+        "ghas"
+      ]
+    },
+    {
+      "id": "/changelog/2026-11-10-a-more-informative-github-dashboard",
+      "title": "A more informative GitHub dashboard",
+      "link": "https://github.blog/changelog/2026-11-10-a-more-informative-github-dashboard/",
+      "date": "2026-11-10T10:34:35.000Z",
+      "type": "Improvement",
+      "labels": [],
+      "summary": "Since the new dashboard experience became the default, we’ve heard from developers that it used too much space to show too little. Generous padding, wrapped titles, and a low default item count meant…",
+      "modules": []
+    },
+    {
+      "id": "/changelog/2026-11-09-claude-fable-5-2-in-github-copilot",
+      "title": "Claude Fable 5.2 in GitHub Copilot",
+      "link": "https://github.blog/changelog/2026-11-09-claude-fable-5-2-in-github-copilot/",
+      "date": "2026-11-09T16:46:43.000Z",
+      "type": "Improvement",
+      "labels": [],
+      "summary": "Claude Fable 5.2, Anthropic’s newest Fable model, is now generally available in GitHub Copilot. You can use it for complex, multistep coding tasks across large codebases. In early testing, Fable 5.2…",
+      "modules": [
+        "copilot"
+      ]
+    },
+    {
+      "id": "/changelog/2026-11-09-secret-scanning-detects-secrets-in-github-actions-workflow-logs",
+      "title": "Secret scanning detects secrets in GitHub Actions workflow logs",
+      "link": "https://github.blog/changelog/2026-11-09-secret-scanning-detects-secrets-in-github-actions-workflow-logs/",
+      "date": "2026-11-09T09:01:37.000Z",
+      "type": "Improvement",
+      "labels": [],
+      "summary": "GitHub secret scanning now detects secrets in GitHub Actions workflow logs, in addition to issues, wikis, discussions, and pull requests. Actions workflow log scanning is available in public preview.",
+      "modules": [
+        "ghas",
+        "actions"
+      ]
+    },
+    {
+      "id": "/changelog/2026-11-06-copilot-code-review-api-management-and-review-overview-updates",
+      "title": "Copilot code review: API management and review overview updates",
+      "link": "https://github.blog/changelog/2026-11-06-copilot-code-review-api-management-and-review-overview-updates/",
+      "date": "2026-11-07T00:27:19.000Z",
+      "type": "Improvement",
+      "labels": [],
+      "summary": "You can now manage GitHub Copilot code review settings through the REST and GraphQL APIs, from enterprise policy down to individual repositories. Copilot’s review overview comment is now more compact…",
+      "modules": [
+        "copilot"
+      ]
+    },
+    {
+      "id": "/changelog/2026-11-06-copilot-impact-dashboard-adds-chat-and-vs-code-agent-usage",
+      "title": "Copilot impact dashboard adds chat and VS Code agent usage",
+      "link": "https://github.blog/changelog/2026-11-06-copilot-impact-dashboard-adds-chat-and-vs-code-agent-usage/",
+      "date": "2026-11-06T22:17:28.000Z",
+      "type": "Improvement",
+      "labels": [],
+      "summary": "The Agent adoption chart in the Copilot impact dashboard now includes Copilot Chat and the VS Code Agents window, so you can see engagement across nine Copilot experiences. The adoption cohort called…",
+      "modules": [
+        "copilot"
+      ]
+    },
+    {
+      "id": "/changelog/2026-11-06-github-copilot-weekly-releases-november-2",
+      "title": "GitHub Copilot weekly releases — November 2",
+      "link": "https://github.blog/changelog/2026-11-06-github-copilot-weekly-releases-november-2/",
+      "date": "2026-11-06T21:00:26.000Z",
+      "type": "Improvement",
+      "labels": [],
+      "summary": "This week, Copilot comes to JetBrains Air and Xcode’s coding assistant, with updates to help you manage pull requests, settings, and agent sessions.",
+      "modules": [
+        "copilot"
+      ]
+    },
+    {
+      "id": "/changelog/2026-11-06-github-copilot-in-slack-and-teams-is-generally-available",
+      "title": "@GitHub in Slack and Teams is generally available and more",
+      "link": "https://github.blog/changelog/2026-11-06-github-copilot-in-slack-and-teams-is-generally-available/",
+      "date": "2026-11-06T20:31:08.000Z",
+      "type": "Release",
+      "labels": [],
+      "summary": "Turn conversations into code with @GitHub in Slack and Teams! Investigate bugs, create issues, implement changes, and open pull requests—all without leaving your conversation.",
+      "modules": []
+    },
+    {
+      "id": "/changelog/2026-11-05-usage-metrics-api-adds-code-review-details-and-addressed-rate",
+      "title": "Usage metrics API adds code review details and addressed rate",
+      "link": "https://github.blog/changelog/2026-11-05-usage-metrics-api-adds-code-review-details-and-addressed-rate/",
+      "date": "2026-11-06T00:19:07.000Z",
+      "type": "Improvement",
+      "labels": [],
+      "summary": "The enterprise and organization repository-level Copilot usage metrics reports now show what happens to Copilot code review feedback. A new copilot_code_review object on each repos-1-day row reports…",
+      "modules": [
+        "copilot"
+      ]
+    },
+    {
+      "id": "/changelog/2026-11-05-usage-metrics-api-flags-telemetry-and-version-gaps",
+      "title": "Usage metrics API flags telemetry and version gaps",
+      "link": "https://github.blog/changelog/2026-11-05-usage-metrics-api-flags-telemetry-and-version-gaps/",
+      "date": "2026-11-06T00:08:31.000Z",
+      "type": "Improvement",
+      "labels": [],
+      "summary": "The Copilot usage metrics API now shows which users are missing client telemetry or are running IDE or extension versions below the usage metrics minimums. New per-user fields appear in enterprise an…",
+      "modules": []
+    },
+    {
+      "id": "/changelog/2026-11-05-secret-scanning-upgrades-detectors-adds-spacex-as-partner",
+      "title": "Secret scanning upgrades detectors, adds SpaceX as partner",
+      "link": "https://github.blog/changelog/2026-11-05-secret-scanning-upgrades-detectors-adds-spacex-as-partner/",
+      "date": "2026-11-05T15:48:50.000Z",
+      "type": "Improvement",
+      "labels": [],
+      "summary": "This update expands secret scanning’s detection coverage:",
+      "modules": [
+        "ghas"
+      ]
+    },
+    {
+      "id": "/changelog/2026-11-05-new-pull-request-overview-page-in-public-preview",
+      "title": "New pull request overview page in public preview",
+      "link": "https://github.blog/changelog/2026-11-05-new-pull-request-overview-page-in-public-preview/",
+      "date": "2026-11-05T08:00:00.000Z",
+      "type": "Release",
+      "labels": [],
+      "summary": "On a long pull request, checking what’s blocking often means scrolling past dozens of comments and timeline events just to reach the merge box. And once you’re there, you still need to work out what…",
+      "modules": []
+    },
+    {
+      "id": "/changelog/2026-11-04-codeql-2-27-4-improves-accuracy-and-query-metadata",
+      "title": "CodeQL 2.27.4 improves accuracy and query metadata",
+      "link": "https://github.blog/changelog/2026-11-04-codeql-2-27-4-improves-accuracy-and-query-metadata/",
+      "date": "2026-11-04T20:04:52.000Z",
+      "type": "Improvement",
+      "labels": [],
+      "summary": "CodeQL is the static analysis engine behind GitHub code scanning, which finds and remediates security issues in your code. We’ve recently released CodeQL 2.27.4 with query accuracy improvements acros…",
+      "modules": [
+        "ghas"
+      ]
+    },
+    {
+      "id": "/changelog/2026-11-04-github-copilot-is-now-available-in-xcodes-coding-assistant",
+      "title": "GitHub Copilot is now available in Xcode’s coding assistant",
+      "link": "https://github.blog/changelog/2026-11-04-github-copilot-is-now-available-in-xcodes-coding-assistant/",
+      "date": "2026-11-04T19:10:40.000Z",
+      "type": "Release",
+      "labels": [],
+      "summary": "You can now work with GitHub Copilot directly in Xcode’s built-in coding assistant, bringing Copilot into your native Xcode workflow. The integration is now in public preview, available starting with…",
+      "modules": [
+        "copilot"
+      ]
+    },
+    {
+      "id": "/changelog/2026-11-03-byok-and-enterprise-custom-models-in-the-copilot-usage-api",
+      "title": "BYOK and enterprise custom models in the Copilot usage API",
+      "link": "https://github.blog/changelog/2026-11-03-byok-and-enterprise-custom-models-in-the-copilot-usage-api/",
+      "date": "2026-11-04T00:32:19.000Z",
+      "type": "Improvement",
+      "labels": [],
+      "summary": "The Copilot usage metrics API now shows bring your own key (BYOK) usage across GitHub Copilot, so you can separate it from Copilot-hosted model usage. Reports cover two kinds of BYOK:",
+      "modules": [
+        "copilot"
+      ]
+    },
+    {
+      "id": "/changelog/2026-11-03-dependabot-version-updates-support-agent-package-manager",
+      "title": "Dependabot version updates support Agent Package Manager",
+      "link": "https://github.blog/changelog/2026-11-03-dependabot-version-updates-support-agent-package-manager/",
+      "date": "2026-11-03T20:24:07.000Z",
+      "type": "Improvement",
+      "labels": [],
+      "summary": "You can now keep your AI agent skills, prompts, and instructions up to date with Dependabot version updates for Agent Package Manager (APM).",
+      "modules": [
+        "ghas",
+        "copilot"
+      ]
+    },
+    {
+      "id": "/changelog/2026-11-03-look-up-a-resources-cost-center-with-the-github-rest-api",
+      "title": "Look up a resource’s cost center with the GitHub REST API",
+      "link": "https://github.blog/changelog/2026-11-03-look-up-a-resources-cost-center-with-the-github-rest-api/",
+      "date": "2026-11-03T15:27:13.000Z",
+      "type": "Improvement",
+      "labels": [],
+      "summary": "You can now use the GitHub REST API to find which cost center a user, organization, repository, or enterprise team belongs to. Previously, you had to list every cost center and scan its resources.",
+      "modules": [
+        "billing"
+      ]
+    },
+    {
+      "id": "/changelog/2026-11-03-github-copilot-is-now-available-in-jetbrains-air",
+      "title": "GitHub Copilot is now available in JetBrains Air",
+      "link": "https://github.blog/changelog/2026-11-03-github-copilot-is-now-available-in-jetbrains-air/",
+      "date": "2026-11-03T15:11:46.000Z",
+      "type": "Release",
+      "labels": [],
+      "summary": "You can now delegate coding tasks, guide execution, and review results with GitHub Copilot in JetBrains Air. The integration uses the Agent Client Protocol (ACP) and supports tasks in your JetBrains…",
+      "modules": [
+        "copilot"
+      ]
+    },
+    {
+      "id": "/changelog/2026-11-03-codeql-2-27-3-adds-python-3-15-features-and-json-data-extensions",
+      "title": "CodeQL 2.27.3 adds Python 3.15 features and JSON data extensions",
+      "link": "https://github.blog/changelog/2026-11-03-codeql-2-27-3-adds-python-3-15-features-and-json-data-extensions/",
+      "date": "2026-11-03T14:56:03.000Z",
+      "type": "Improvement",
+      "labels": [],
+      "summary": "CodeQL is the static analysis engine behind GitHub code scanning, which finds and remediates security issues in your code. We’ve recently released CodeQL 2.27.3. It supports new Python 3.15 language…",
+      "modules": [
+        "ghas",
+        "ghes"
+      ]
+    },
+    {
+      "id": "/changelog/2026-11-03-dependabot-now-supports-python-3-15",
+      "title": "Dependabot now supports Python 3.15",
+      "link": "https://github.blog/changelog/2026-11-03-dependabot-now-supports-python-3-15/",
+      "date": "2026-11-03T13:49:32.000Z",
+      "type": "Improvement",
+      "labels": [],
+      "summary": "You can now upgrade your projects to Python 3.15 and keep receiving Dependabot updates. Support for Python 3.15 is available to all github.com users and will be included in GitHub Enterprise Server 3…",
+      "modules": [
+        "ghas",
+        "ghes"
+      ]
+    },
+    {
+      "id": "/changelog/2026-11-02-github-desktop-adds-short-lived-authentication-tokens",
+      "title": "GitHub Desktop adds short-lived authentication tokens",
+      "link": "https://github.blog/changelog/2026-11-02-github-desktop-adds-short-lived-authentication-tokens/",
+      "date": "2026-11-03T07:55:58.000Z",
+      "type": "Improvement",
+      "labels": [],
+      "summary": "When you sign in to GitHub Desktop 3.6.10 or later, eligible accounts can now use short-lived, automatically refreshing authentication tokens.",
+      "modules": []
+    },
+    {
+      "id": "/changelog/2026-11-02-security-risk-assessments-include-repository-protection-status",
+      "title": "Security risk assessments include repository protection status",
+      "link": "https://github.blog/changelog/2026-11-02-security-risk-assessments-include-repository-protection-status/",
+      "date": "2026-11-02T15:47:21.000Z",
+      "type": "Improvement",
+      "labels": [],
+      "summary": "The GitHub code security risk assessment and secret risk assessment now show whether findings are in protected or unprotected repositories, helping you identify where to extend your security coverage.",
+      "modules": [
+        "ghas"
+      ]
+    },
+    {
+      "id": "/changelog/2026-11-02-pull_request_target-blocked-by-default-december-2",
+      "title": "pull_request_target blocked by default December 2",
+      "link": "https://github.blog/changelog/2026-11-02-pull_request_target-blocked-by-default-december-2/",
+      "date": "2026-11-02T15:14:46.000Z",
+      "type": "Improvement",
+      "labels": [],
+      "summary": "Starting December 2, 2026, GitHub Actions will block pull_request_target events by default in all public repositories, unless an applicable Actions event policy explicitly allows them. Enforcement wa…",
+      "modules": [
+        "actions"
+      ]
+    },
+    {
+      "id": "/changelog/2026-10-29-webhook-ip-ranges-added-to-the-meta-api",
+      "title": "Webhook IP ranges added to the Meta API",
+      "link": "https://github.blog/changelog/2026-10-29-webhook-ip-ranges-added-to-the-meta-api/",
+      "date": "2026-10-29T17:14:38.000Z",
+      "type": "Improvement",
+      "labels": [],
+      "summary": "We’re adding IP ranges for GitHub webhook deliveries on github.com. The Meta API now includes these additional ranges in the hooks field.",
+      "modules": []
+    },
+    {
+      "id": "/changelog/2026-10-28-route-and-orchestrate-models-with-github-copilot-fusion",
+      "title": "Route and orchestrate models with GitHub Copilot Fusion",
+      "link": "https://github.blog/changelog/2026-10-28-route-and-orchestrate-models-with-github-copilot-fusion/",
+      "date": "2026-10-28T16:00:00.000Z",
+      "type": "Improvement",
+      "labels": [],
+      "summary": "GitHub Copilot Fusion is generally available. Instead of picking a model for each task, choose Copilot Fusion and let Copilot intelligently route and orchestrate which models it uses for you.",
+      "modules": [
+        "copilot"
+      ]
+    },
+    {
+      "id": "/changelog/2026-10-28-github-copilot-app-universe-releases",
+      "title": "GitHub Copilot app, Universe releases",
+      "link": "https://github.blog/changelog/2026-10-28-github-copilot-app-universe-releases/",
+      "date": "2026-10-28T15:55:00.000Z",
+      "type": "Improvement",
+      "labels": [],
+      "summary": "Work doesn’t always fit in a single repository or session. A feature can span several repositories. A launch plan can pull in specs, designs, and assets without touching a repository at all. Projects…",
+      "modules": [
+        "copilot"
+      ]
+    },
+    {
+      "id": "/changelog/2026-10-28-github-enterprise-now-includes-access-to-github-copilot",
+      "title": "GitHub Enterprise now includes access to GitHub Copilot",
+      "link": "https://github.blog/changelog/2026-10-28-github-enterprise-now-includes-access-to-github-copilot/",
+      "date": "2026-10-28T15:50:00.000Z",
+      "type": "Improvement",
+      "labels": [],
+      "summary": "Enterprises working with a GitHub or Microsoft account team can now get Copilot included with GitHub Enterprise for every licensed user. Previously, you had to manage two things: how many Copilot sea…",
+      "modules": [
+        "copilot"
+      ]
+    },
+    {
+      "id": "/changelog/2026-10-28-security-extension-for-the-github-copilot-app",
+      "title": "Security extension for the GitHub Copilot app",
+      "link": "https://github.blog/changelog/2026-10-28-security-extension-for-the-github-copilot-app/",
+      "date": "2026-10-28T15:45:00.000Z",
+      "type": "Improvement",
+      "labels": [],
+      "summary": "You can now work through your repository’s GitHub code scanning alerts without leaving the GitHub Copilot app. The new GitHub security extension, now in public preview, lets you find the alerts that…",
+      "modules": [
+        "copilot"
+      ]
+    },
+    {
+      "id": "/changelog/2026-10-28-github-intelligence-puts-your-code-context-and-history-to-work",
+      "title": "GitHub intelligence puts your code, context, and history to work",
+      "link": "https://github.blog/changelog/2026-10-28-github-intelligence-puts-your-code-context-and-history-to-work/",
+      "date": "2026-10-28T15:40:00.000Z",
+      "type": "Improvement",
+      "labels": [],
+      "summary": "Agents should understand more than your codebase—they should understand how your team works. Your preferences, repository conventions, skills, and custom instructions guide how changes should be made…",
+      "modules": []
+    },
+    {
+      "id": "/changelog/2026-10-28-build-shared-workflows-for-your-team-with-copilot-automations",
+      "title": "Build shared workflows for your team with Copilot Automations",
+      "link": "https://github.blog/changelog/2026-10-28-build-shared-workflows-for-your-team-with-copilot-automations/",
+      "date": "2026-10-28T15:35:00.000Z",
+      "type": "Improvement",
+      "labels": [],
+      "summary": "Shared Copilot Automations are rolling out, enabling teams to build and maintain AI-powered workflows together.",
+      "modules": [
+        "actions",
+        "copilot"
+      ]
+    },
+    {
+      "id": "/changelog/2026-10-28-github-copilot-in-vs-code-universe-releases",
+      "title": "GitHub Copilot in VS Code, Universe releases",
+      "link": "https://github.blog/changelog/2026-10-28-github-copilot-in-vs-code-universe-releases/",
+      "date": "2026-10-28T15:33:00.000Z",
+      "type": "Improvement",
+      "labels": [],
+      "summary": "This year, we focused on giving you more choice in how you work with GitHub Copilot in Visual Studio Code: which models you use, where your agents run, and how you stay involved.",
+      "modules": [
+        "copilot"
+      ]
+    },
+    {
+      "id": "/changelog/2026-10-28-repository-plugin-defaults-and-enterprise-plugin-controls-generally-available",
+      "title": "Repository plugin defaults and enterprise plugin controls generally available",
+      "link": "https://github.blog/changelog/2026-10-28-repository-plugin-defaults-and-enterprise-plugin-controls-generally-available/",
+      "date": "2026-10-28T15:33:00.000Z",
+      "type": "Release",
+      "labels": [],
+      "summary": "Repository plugin defaults and enterprise-managed plugin controls are now generally available in VS Code, Copilot CLI, and the GitHub Copilot app. Trusted repositories can install and enable default…",
+      "modules": []
+    },
+    {
+      "id": "/changelog/2026-10-28-generate-and-edit-images-directly-in-copilot",
+      "title": "Generate and edit images directly in Copilot",
+      "link": "https://github.blog/changelog/2026-10-28-generate-and-edit-images-directly-in-copilot/",
+      "date": "2026-10-28T15:30:55.000Z",
+      "type": "Improvement",
+      "labels": [],
+      "summary": "You can now generate and edit images using natural language in GitHub Copilot. When you ask for an image, your selected reasoning model calls a dedicated image-generation tool powered by GPT Image 2.…",
+      "modules": [
+        "copilot"
+      ]
+    },
+    {
+      "id": "/changelog/2026-10-28-github-copilot-fusion-now-supports-selection-of-local-models",
+      "title": "GitHub Copilot Fusion now supports selection of local models",
+      "link": "https://github.blog/changelog/2026-10-28-github-copilot-fusion-now-supports-selection-of-local-models/",
+      "date": "2026-10-28T15:30:42.000Z",
+      "type": "Improvement",
+      "labels": [],
+      "summary": "Today we are shipping intelligent routing for local models into experimental preview. GitHub Copilot Fusion can now choose between supported on-device models and cloud models, enabling intelligent lo…",
+      "modules": [
+        "copilot"
+      ]
+    },
+    {
+      "id": "/changelog/2026-10-28-github-agentic-workflows-generally-available",
+      "title": "GitHub Agentic Workflows generally available",
+      "link": "https://github.blog/changelog/2026-10-28-github-agentic-workflows-generally-available/",
+      "date": "2026-10-28T15:30:15.000Z",
+      "type": "Release",
+      "labels": [],
+      "summary": "GitHub Agentic Workflows, an open source project from GitHub Next, is now generally available. With agentic workflows, you can automate reasoning-based tasks like issue triage, CI failure analysis, d…",
+      "modules": [
+        "actions",
+        "copilot"
+      ]
+    }
+  ]
+}

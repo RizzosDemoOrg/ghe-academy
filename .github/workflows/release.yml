@@ -1,0 +1,45 @@
+name: Release
+
+# Publishes a GitHub release (with the installable zip) whenever manifest.json
+# on main carries a version that has no tag yet.
+on:
+  push:
+    branches: [main]
+    paths: [manifest.json]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check
+        run: |
+          node scripts/validate.mjs
+          node scripts/build-manifest.mjs --check
+      - name: Read version
+        id: v
+        run: |
+          echo "version=$(node -p "require('./manifest.json').version")" >> "$GITHUB_OUTPUT"
+          node -e "const m=require('./manifest.json');console.log((m.notes.length?m.notes.map(n=>'- '+n).join('\n'):'- Maintenance update')+'\n\nFacts checked '+m.factsChecked+'. Installed copies update themselves within about 6 hours.')" > notes.md
+      - name: Create release if missing
+        env:
+          GH_TOKEN: ${{ github.token }}
+          VERSION: ${{ steps.v.outputs.version }}
+        run: |
+          if gh release view "v$VERSION" >/dev/null 2>&1; then
+            echo "v$VERSION already released"
+            exit 0
+          fi
+          node scripts/package.mjs
+          gh release create "v$VERSION" dist/ghe-academy.zip --title "GHE Academy v$VERSION" --notes-file notes.md --latest

@@ -1,0 +1,260 @@
+{
+  "name": "ghe-academy",
+  "version": "1.0.0",
+  "released": "2026-12-03",
+  "factsChecked": "2026-12-03",
+  "repo": "RizzosDemoOrg/ghe-academy",
+  "webUrl": "https://rizzosdemoorg.github.io/ghe-academy/",
+  "notes": [
+    "First public release: 15 modules, 59 lessons, 54 quiz questions, 18 interactive diagrams and 43 GitHub Docs screenshots.",
+    "New **What's new** page with the GitHub Changelog, tagged to the lessons each change affects.",
+    "Self-updating: installed copies check GitHub every 6 hours and install lesson updates automatically.",
+    "New **Share & download** page with a web link, zip download and install instructions."
+  ],
+  "files": {
+    "extension.mjs": {
+      "size": 12462,
+      "sha256": "d7dd26e3a66f5281aeb94cbf5a94e5e393b9c2d61e750ad8475c9e6d1dac50b8"
+    },
+    "feed.mjs": {
+      "size": 8294,
+      "sha256": "7cb318ef064fe98d0f3766046ee6dbb45aebadd39d6e4226fce45de76d536f88"
+    },
+    "server.mjs": {
+      "size": 6926,
+      "sha256": "cf5c35437913bf727579f526938c8fd908eb7128c06d20d093d89367347dc961"
+    },
+    "ui/OCTICONS-LICENSE.txt": {
+      "size": 1068,
+      "sha256": "da259c8bd0de62713ccdcf88910aebca810644f98c2c912bad814fc79ea778df"
+    },
+    "ui/app.js": {
+      "size": 62579,
+      "sha256": "04aeb7260588aa748fd3f611e15d9c73f16746377614748c4675daa4638846c5"
+    },
+    "ui/content/blocks.mjs": {
+      "size": 1423,
+      "sha256": "35f33398073362fa75df725c139c1dddefcfde9b7f9b8392282a9433917ef1fa"
+    },
+    "ui/content/index.mjs": {
+      "size": 11410,
+      "sha256": "3b140c317a5077c8e4052b5c0345368f65e50c116216c9903c6c1622a9d9f4e9"
+    },
+    "ui/content/m-foundations.mjs": {
+      "size": 34885,
+      "sha256": "04246b238426eb22d4a7f2d432ec9b7881b5c78c4462df41e992aadc33594cf4"
+    },
+    "ui/content/m-ops.mjs": {
+      "size": 37073,
+      "sha256": "bf0d25e1ad31b6e4a476cdb5035ecb4553cc550141c4f7b2a509af8274a42326"
+    },
+    "ui/content/m-platform.mjs": {
+      "size": 39081,
+      "sha256": "bd005394faa194bda3143118faa9ffcb50613d88514038f0489ff50c7fa46ef7"
+    },
+    "ui/data/feed.json": {
+      "size": 63741,
+      "sha256": "146418add7abeacb873a777decf4ce64e1e4ffac2a9a39649bf5b155d590694c"
+    },
+    "ui/diagrams.js": {
+      "size": 57543,
+      "sha256": "67f415b3ad56afa62b891c80766c3023744d790b92d484748bb89eb0710e3d0a"
+    },
+    "ui/fonts/MonaSans.woff2": {
+      "size": 137252,
+      "sha256": "62e40f6e14e5bbb97132b4513a4d97319ab6aaa46996cf46c7a9f357edadb662"
+    },
+    "ui/fonts/MonaSansMono.woff2": {
+      "size": 39364,
+      "sha256": "034552e40f30aab5d5b4ede4d4f29fd38c3b93d923fcec90775fd488276122ef"
+    },
+    "ui/fonts/OFL.txt": {
+      "size": 4419,
+      "sha256": "9261dcb61fb5e3c587d50d7a9fdae12bc7422d8822d7ac06b8f34550479575de"
+    },
+    "ui/icons.js": {
+      "size": 74827,
+      "sha256": "bc1f9ad62e8df5dec1c6a94e000a7930af96e5e648d9d3e64e62037047af1e26"
+    },
+    "ui/index.html": {
+      "size": 1274,
+      "sha256": "380da5c2f867c87453b290a1fa5811216f73620005fe46ed6f8aa57145bd5e72"
+    },
+    "ui/shots/actions-vnet-injected-larger-runners-architecture.png": {
+      "size": 237941,
+      "sha256": "4f882596e9b2b5516034bae543da6374593ef1ad53d7c182c8dd1cd8dcbf9f36"
+    },
+    "ui/shots/audit-log-entries.png": {
+      "size": 82962,
+      "sha256": "4a88bd6e98eeafcf6868245d801778fbf82e644451445a6c934c8944d5adf1b6"
+    },
+    "ui/shots/autofix-example.png": {
+      "size": 195160,
+      "sha256": "39a47fcab8b856987425663be6a79ff3a6fed8d4996217a2b4e132e282040d4a"
+    },
+    "ui/shots/code-scanning-pr-alert.png": {
+      "size": 157462,
+      "sha256": "c303ddfbbf7c5d804890508cac7217c8864335185e1891755f265d07265efdb7"
+    },
+    "ui/shots/copilot-usage-overview-enterprise.png": {
+      "size": 27061,
+      "sha256": "4e77956530f2401088767ee5b0e1fe2653443145a959ff173c7c4e2d17903794"
+    },
+    "ui/shots/cost-center-example-1.png": {
+      "size": 72512,
+      "sha256": "cddbb67c90806d43932c72cc4b9d2d2fd40bd34b2c7d7ecf208d3b06e2c2d7d5"
+    },
+    "ui/shots/current-sp-cs-license-usage.png": {
+      "size": 20858,
+      "sha256": "25386d4ffa0d256bc27c6cd2a36303e9c5977b71e79766c7e229347b0da5dbcf"
+    },
+    "ui/shots/custom-properties.png": {
+      "size": 40889,
+      "sha256": "250cbd56386c5533713cb25f9f7a703602b85c3fa4792c2ddb359b29b2c3fea1"
+    },
+    "ui/shots/default-code-scanning-setup.png": {
+      "size": 92392,
+      "sha256": "e97d02aee4a52935a1d327e6de93452aacdc4fe5f86336d2f2e11b29ab84eedd"
+    },
+    "ui/shots/dependabot-alerts-view.png": {
+      "size": 11889,
+      "sha256": "e5ea222004d08a0dac426eb49b1d5734b51d057355cf592f95184c120096671a"
+    },
+    "ui/shots/dependency-review-rich-diff.png": {
+      "size": 25837,
+      "sha256": "cfc13aaa8aa66e09487942c02ce94290a60a0cf6f43c5a30aa31b9c34d930acf"
+    },
+    "ui/shots/driver-sec-campaign-view.png": {
+      "size": 204637,
+      "sha256": "8d5dd4a2b48f4e908ea20d70f350738a24669ba8bdb6c2aeea3f1342688f71d9"
+    },
+    "ui/shots/edit-custom-org-role.png": {
+      "size": 25109,
+      "sha256": "5247688b20258cd419e75ffaa4b91e249c359d30bd79042af8cb960dc7a49aa0"
+    },
+    "ui/shots/emu-organization-people-tab.png": {
+      "size": 17413,
+      "sha256": "5f8b04a6f25211e861d1cf703edee80703e2f0b6a6bbd3966346c842300215c4"
+    },
+    "ui/shots/enable-git-events-checkbox.png": {
+      "size": 34923,
+      "sha256": "1ec026af3629ef7eb305974b9e9e5de49f601d77f26b737a68a63dc6ea33f7b0"
+    },
+    "ui/shots/enterprise-account-total-seats.png": {
+      "size": 74153,
+      "sha256": "54eb9929912cfe4a077f372f3d31c79f7c534c4c7d6809eb81893db2f16013e1"
+    },
+    "ui/shots/enterprise-level-seat-view.png": {
+      "size": 22891,
+      "sha256": "ded6a15b36e2ffdc6e67b62fcb11bc33b4ac9535b26a79a7aad13e444c506b66"
+    },
+    "ui/shots/enterprise-settings.png": {
+      "size": 34162,
+      "sha256": "35441907cf7bb77e437247a9112f4bd2eb6b2cfa6150abe21c3025bf9e87d703"
+    },
+    "ui/shots/filter-by-member-type.png": {
+      "size": 57885,
+      "sha256": "39a119b756c76f217dc4df25f2b0d1d1bb4fcf5926a501754320ed5ac28cb963"
+    },
+    "ui/shots/filter-enterprise-members-by-2fa.png": {
+      "size": 63698,
+      "sha256": "91121455406af796e1d311b9ef5c54c1fa0869c0647da7abf7bb07e50fe9b599"
+    },
+    "ui/shots/hosted-runner-mgmt.png": {
+      "size": 44464,
+      "sha256": "741308a6bc6be7e3ff254b8621bb9cca675673e5d4e074c561e1388801b4dbfa"
+    },
+    "ui/shots/idp-group-sync-teams-tab.png": {
+      "size": 39687,
+      "sha256": "813360f6dbcca9f8e3e1a302b87136cb858303fc87e0d32d7bf7e13df31ec94a"
+    },
+    "ui/shots/maintenance-tab.png": {
+      "size": 33018,
+      "sha256": "f9dd93ec0da7447b2f5e869633375a34bb3f337793d30784a1e081e5f7f5c4cd"
+    },
+    "ui/shots/mannequin-example.png": {
+      "size": 11291,
+      "sha256": "888416357f38b73dec10509a6fc3b2b36a509fb52c3cd52562ce85fe55ea6d59"
+    },
+    "ui/shots/org-budget-example.png": {
+      "size": 37384,
+      "sha256": "df33dc62fef0bd2cf94d59186a3b32045573d43e740753ed0fa96a93605449fd"
+    },
+    "ui/shots/organizations-tab.png": {
+      "size": 6535,
+      "sha256": "03386cb9d250c64ea21ac5185cb72198c42f2a26e17e9d8591d0bfe2aa3b5c65"
+    },
+    "ui/shots/overview-product-summary.png": {
+      "size": 63994,
+      "sha256": "5ca503a1aa900994f1e56d8763933e29c2d30cdc2112fdbd690d16a5d0930bae"
+    },
+    "ui/shots/premium-request-analytics-chart-download.png": {
+      "size": 28062,
+      "sha256": "303cb1bf3355bce0d4c675b40a7071c212769c451918a702d47b61847d0b3df7"
+    },
+    "ui/shots/product-usage-chart.png": {
+      "size": 126434,
+      "sha256": "f2ccfd169236a000f5a022bbd1649df441bcd6145b4191ba001e7bc393a585b2"
+    },
+    "ui/shots/push-protection-example.png": {
+      "size": 89243,
+      "sha256": "96100ed2cef5a68bc6a9e1b08663f2901be2cef6640b113854afba4baec04dec"
+    },
+    "ui/shots/rulesets-settings.png": {
+      "size": 80504,
+      "sha256": "80d6748cdbb34c78f5ff8a1b56c99014e4c793cd6a14b64912dbd7bcbbc6a8fc"
+    },
+    "ui/shots/saml-identity-linked.png": {
+      "size": 36907,
+      "sha256": "20e49cd70b8df779bdcf49339f6b7d2256ec9ab644423a45cf3093edf593d88c"
+    },
+    "ui/shots/saml-recovery-codes.png": {
+      "size": 51731,
+      "sha256": "7a390879905ae3bb0c2f818f8a261f1465f39cffe38445e27d1c6365cd97e033"
+    },
+    "ui/shots/secret-scanning-flow.png": {
+      "size": 89330,
+      "sha256": "625653f780a47e1e4fc5bb77ef5c2bf9ca40ea9a4ee41f9992a6c5a71747a475"
+    },
+    "ui/shots/secret-scanning-high-confidence-alert-view.png": {
+      "size": 50473,
+      "sha256": "46ce915dba158e62efa5dfdc0df5ca3fc252d2672bfc5daaa4ac0e8da5e8c438"
+    },
+    "ui/shots/security-coverage-view-highlights-enterprise.png": {
+      "size": 95661,
+      "sha256": "fe5a9d73699a88f4a5064ce3fdb0a1b1190fe4ed8b03e759af0f3030c073af80"
+    },
+    "ui/shots/security-risk-view-highlights-enterprise.png": {
+      "size": 101874,
+      "sha256": "e9669ea83a422b820c0b69acc86cdb174894075ce031e9dd56d7126748d729ea"
+    },
+    "ui/shots/set-org-permissions-enterprise.png": {
+      "size": 23086,
+      "sha256": "2fc7f227adbb2ae9b9575c6dc41b401204e4772b0bc51eb2a3989c754c07b542"
+    },
+    "ui/shots/site-admin-account-overview.png": {
+      "size": 50005,
+      "sha256": "4b6ca60885b4e3ee20caca76f86c11d66cb1ea23dfe9ff58dc2a0adc4f90de0f"
+    },
+    "ui/shots/view-current-policy-implementation-link.png": {
+      "size": 15907,
+      "sha256": "856e2377c44cfa7ec7227c99f326c7796348877e1aa641c07aca8241cfd5a225"
+    },
+    "ui/styles.css": {
+      "size": 68014,
+      "sha256": "fbbfdcf4fe8522121e93db02267e4a621c2265cf77d35c7484a6ff0bb8cb0953"
+    },
+    "ui/util.js": {
+      "size": 1053,
+      "sha256": "4df0292611720c1b97105af1ef820d464376d906bd63ffe69ac574e7a4c99c78"
+    },
+    "updater.mjs": {
+      "size": 11360,
+      "sha256": "477672c4aae150aff603512ad3626370fac8f2ae382cdcd74a95168819f1d9dd"
+    },
+    "zip.mjs": {
+      "size": 3939,
+      "sha256": "da5e825b59843defb811b5d80bec47b8a45ec87e0fa813459ab741d4ccd529ed"
+    }
+  }
+}

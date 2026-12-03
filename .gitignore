@@ -1,0 +1,7 @@
+artifacts/
+dist/
+.update-staging/
+.source-write.lock
+ui/meta.json
+*.tmp
+.DS_Store
