@@ -3,6 +3,14 @@
 All notable changes to GHE Academy. Installed copies show these notes on the
 **What's new** page after they update.
 
+## v1.1.0 — 2026-12-03
+
+- New title: **Everything a Solutions Engineer needs to know about GitHub Enterprise**.
+- Fixed: progress in the Copilot app was being wiped on every save. It now saves reliably and survives restarts.
+- New **Reset** button under the sidebar progress bar, with a confirmation step.
+- Easier sharing: install straight from the repo or from a public gist, and the share page now says the web link works for anyone.
+- Copies installed from a gist load screenshots from the web edition and download the missing files on their first update check.
+
 ## v1.0.0 — 2026-12-03
 
 - First public release: 15 modules, 59 lessons, 54 quiz questions, 18 interactive diagrams and 43 GitHub Docs screenshots.

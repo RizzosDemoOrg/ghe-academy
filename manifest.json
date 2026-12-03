@@ -1,36 +1,36 @@
 {
   "name": "ghe-academy",
-  "version": "1.0.0",
+  "version": "1.1.0",
   "released": "2026-12-03",
   "factsChecked": "2026-12-03",
   "repo": "RizzosDemoOrg/ghe-academy",
   "webUrl": "https://rizzosdemoorg.github.io/ghe-academy/",
   "notes": [
-    "First public release: 15 modules, 59 lessons, 54 quiz questions, 18 interactive diagrams and 43 GitHub Docs screenshots.",
-    "New **What's new** page with the GitHub Changelog, tagged to the lessons each change affects.",
-    "Self-updating: installed copies check GitHub every 6 hours and install lesson updates automatically.",
-    "New **Share & download** page with a web link, zip download and install instructions."
+    "New title: Everything a Solutions Engineer needs to know about GitHub Enterprise.",
+    "Fixed progress being wiped on save in the Copilot app; progress now survives restarts.",
+    "New Reset button under the sidebar progress bar.",
+    "Share publicly: install from the repo or a public gist; gist installs fetch screenshots automatically."
   ],
   "files": {
     "extension.mjs": {
-      "size": 12462,
-      "sha256": "d7dd26e3a66f5281aeb94cbf5a94e5e393b9c2d61e750ad8475c9e6d1dac50b8"
+      "size": 12412,
+      "sha256": "5cc8443310e5175f557653d6962c709d553a0b4a039bb7168c597d21e0dcad13"
     },
     "feed.mjs": {
       "size": 8294,
       "sha256": "7cb318ef064fe98d0f3766046ee6dbb45aebadd39d6e4226fce45de76d536f88"
     },
     "server.mjs": {
-      "size": 6926,
-      "sha256": "cf5c35437913bf727579f526938c8fd908eb7128c06d20d093d89367347dc961"
+      "size": 7901,
+      "sha256": "f91329aec1f26ce112d28feec39ec6601230b8a0383dd9ce5c1d0ee2dd6ea57a"
     },
     "ui/OCTICONS-LICENSE.txt": {
       "size": 1068,
       "sha256": "da259c8bd0de62713ccdcf88910aebca810644f98c2c912bad814fc79ea778df"
     },
     "ui/app.js": {
-      "size": 62579,
-      "sha256": "04aeb7260588aa748fd3f611e15d9c73f16746377614748c4675daa4638846c5"
+      "size": 68032,
+      "sha256": "0f5766bbf3c517e1f5e8020112838950c36220bc9eb34376e88da26e19edc195"
     },
     "ui/content/blocks.mjs": {
       "size": 1423,
@@ -77,8 +77,8 @@
       "sha256": "bc1f9ad62e8df5dec1c6a94e000a7930af96e5e648d9d3e64e62037047af1e26"
     },
     "ui/index.html": {
-      "size": 1274,
-      "sha256": "380da5c2f867c87453b290a1fa5811216f73620005fe46ed6f8aa57145bd5e72"
+      "size": 2147,
+      "sha256": "cc152070974062a96337f81d7200a2be85871f7406ff930e6d870b92181e0d9d"
     },
     "ui/shots/actions-vnet-injected-larger-runners-architecture.png": {
       "size": 237941,
@@ -241,16 +241,16 @@
       "sha256": "856e2377c44cfa7ec7227c99f326c7796348877e1aa641c07aca8241cfd5a225"
     },
     "ui/styles.css": {
-      "size": 68014,
-      "sha256": "fbbfdcf4fe8522121e93db02267e4a621c2265cf77d35c7484a6ff0bb8cb0953"
+      "size": 70184,
+      "sha256": "d9a65b7284fb71d2fc18bb4111bf6fb0d4e05063d5640cafbdffd8c4f1d0cabd"
     },
     "ui/util.js": {
       "size": 1053,
       "sha256": "4df0292611720c1b97105af1ef820d464376d906bd63ffe69ac574e7a4c99c78"
     },
     "updater.mjs": {
-      "size": 11360,
-      "sha256": "477672c4aae150aff603512ad3626370fac8f2ae382cdcd74a95168819f1d9dd"
+      "size": 12064,
+      "sha256": "ad4c37366494467e0eea30e0673fd94b003fc1a56413c4d0a411a9e48275d242"
     },
     "zip.mjs": {
       "size": 3939,

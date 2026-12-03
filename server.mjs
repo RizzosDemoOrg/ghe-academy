@@ -25,7 +25,7 @@ const MIME = {
     ".json": "application/json; charset=utf-8",
 };
 
-const EMPTY = () => ({ version: 1, lessons: {}, quiz: {}, cards: {}, last: null, prefs: {}, updatedAt: null });
+const EMPTY = () => ({ version: 1, lessons: {}, quiz: {}, cards: {}, last: null, prefs: {}, resetAt: null, updatedAt: null });
 
 export async function readProgress() {
     try {
@@ -38,7 +38,7 @@ export async function readProgress() {
 let writeChain = Promise.resolve();
 export function writeProgress(next) {
     const data = { ...EMPTY(), ...next, updatedAt: new Date().toISOString() };
-    writeChain = writeChain.then(async () => {
+    writeChain = writeChain.catch(() => {}).then(async () => {
         await mkdir(ARTIFACT_DIR, { recursive: true });
         const tmp = `${PROGRESS_FILE}.${process.pid}.tmp`;
         await writeFile(tmp, JSON.stringify(data, null, 2));
@@ -47,18 +47,30 @@ export function writeProgress(next) {
     return writeChain.then(() => data);
 }
 
+// Clears learning progress but keeps display preferences. resetAt marks a new
+// "epoch" so browser copies saved before the reset are never merged back in.
+export async function resetProgress() {
+    const prev = await readProgress();
+    return writeProgress({ ...EMPTY(), prefs: prev.prefs || {}, resetAt: new Date().toISOString() });
+}
+
 export function sendJson(res, status, body) {
     res.writeHead(status, { "Content-Type": "application/json; charset=utf-8", "Cache-Control": "no-store" });
     res.end(JSON.stringify(body));
 }
 
-export async function readBody(req) {
-    let data = "";
-    for await (const chunk of req) {
-        data += chunk;
-        if (data.length > 256_000) throw Object.assign(new Error("Body too large"), { status: 413 });
-    }
-    return data ? JSON.parse(data) : {};
+// Memoized per request: the extension's API router and the built-in routes
+// can both ask for the body, but the stream can only be read once.
+export function readBody(req) {
+    req.academyBody ||= (async () => {
+        let data = "";
+        for await (const chunk of req) {
+            data += chunk;
+            if (data.length > 256_000) throw Object.assign(new Error("Body too large"), { status: 413 });
+        }
+        return data ? JSON.parse(data) : {};
+    })();
+    return req.academyBody;
 }
 
 // Only the academy page itself may call write endpoints: reject cross-site
@@ -93,6 +105,12 @@ export function createAcademyServer({ sendPrompt, log = () => {}, routes = null 
             if (path === "/api/progress") {
                 if (req.method === "GET") return sendJson(res, 200, await readProgress());
                 if (req.method === "POST") return sendJson(res, 200, await writeProgress(await readBody(req)));
+            }
+            if (path === "/api/progress/reset" && req.method === "POST") {
+                const { from } = await readBody(req);
+                const fresh = await resetProgress();
+                broadcast({ type: "reload", message: "Progress reset", from: typeof from === "string" ? from : "" });
+                return sendJson(res, 200, fresh);
             }
             if (path === "/api/ask" && req.method === "POST") {
                 const { prompt } = await readBody(req);

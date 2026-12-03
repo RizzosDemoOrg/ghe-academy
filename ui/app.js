@@ -12,34 +12,117 @@ const LS_KEY = "ghe-academy-progress";
 const LOCAL = ["127.0.0.1", "localhost"].includes(location.hostname);
 const REPO_URL = "https://github.com/RizzosDemoOrg/ghe-academy";
 const RELEASE_ZIP = `${REPO_URL}/releases/latest/download/ghe-academy.zip`;
+const INSTALL_URL = `${REPO_URL}/tree/main`;
+const GIST_URL = "https://gist.github.com/RizvanRashik/44e93c8f24cf6c9f1a5286aa50b8e14c";
+const PAGES_URL = "https://rizzosdemoorg.github.io/ghe-academy/";
+const TITLE = "Everything a Solutions Engineer needs to know about GitHub Enterprise";
 let META = null;
 let FEED = { items: [], fetchedAt: null };
 let LIVE_UPDATE = null;
 const LETTERS = "ABCDEFGH";
 
 // ---------- progress ----------
-const EMPTY = () => ({ version: 1, lessons: {}, quiz: {}, cards: {}, last: "", prefs: {} });
+// In the Copilot app, progress lives in a file on disk (artifacts/progress.json)
+// so it survives restarts even though the loopback port (and so the browser
+// storage origin) changes each time. The web edition keeps it in localStorage.
+const EMPTY = () => ({ version: 1, lessons: {}, quiz: {}, cards: {}, last: "", prefs: {}, resetAt: null, updatedAt: null });
 let P = EMPTY();
 let saveTimer = 0;
+let savePending = false;
 
+const hasProgress = (p) => ["lessons", "quiz", "cards"].some((k) => Object.keys(p?.[k] || {}).length);
+function readLocal() {
+  try { return { ...EMPTY(), ...JSON.parse(localStorage.getItem(LS_KEY) || "{}") }; } catch { return EMPTY(); }
+}
 async function loadProgress() {
+  if (!LOCAL) { P = readLocal(); P.prefs ||= {}; return; }
   try {
-    if (!LOCAL) throw new Error("web");
     const r = await fetch("api/progress", { cache: "no-store" });
     if (!r.ok) throw new Error(r.status);
     P = { ...EMPTY(), ...(await r.json()) };
+    // Adopt a browser copy only when the file is empty and that copy was
+    // saved after the last reset, so a reset never comes back.
+    const ls = readLocal();
+    if (!hasProgress(P) && hasProgress(ls) && (!P.resetAt || (ls.updatedAt && ls.updatedAt > P.resetAt))) {
+      P = { ...ls, resetAt: P.resetAt, prefs: { ...ls.prefs, ...P.prefs } };
+      save();
+    }
   } catch {
-    try { P = { ...EMPTY(), ...JSON.parse(localStorage.getItem(LS_KEY) || "{}") }; } catch { P = EMPTY(); }
+    P = readLocal();
   }
   P.prefs ||= {};
 }
+function postProgress(keepalive = false) {
+  savePending = false;
+  return fetch("api/progress", { method: "POST", keepalive, headers: { "Content-Type": "application/json" }, body: JSON.stringify(P) }).catch(() => {});
+}
 function save() {
+  P.updatedAt = new Date().toISOString();
   try { localStorage.setItem(LS_KEY, JSON.stringify(P)); } catch {}
   clearTimeout(saveTimer);
   if (!LOCAL) return;
-  saveTimer = setTimeout(() => {
-    fetch("api/progress", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify(P) }).catch(() => {});
-  }, 250);
+  savePending = true;
+  saveTimer = setTimeout(postProgress, 250);
+}
+// Flush a pending save if the panel closes inside the debounce window.
+addEventListener("pagehide", () => { if (savePending) { clearTimeout(saveTimer); postProgress(true); } });
+
+async function resetProgress() {
+  clearTimeout(saveTimer);
+  savePending = false;
+  if (LOCAL) {
+    const r = await fetch("api/progress/reset", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ from: INSTANCE }) });
+    if (!r.ok) throw new Error(`HTTP ${r.status}`);
+    P = { ...EMPTY(), ...(await r.json()) };
+  } else {
+    P = { ...EMPTY(), prefs: P.prefs, resetAt: new Date().toISOString() };
+  }
+  P.prefs ||= {};
+  try { localStorage.setItem(LS_KEY, JSON.stringify(P)); } catch {}
+  QA = null;
+  FC = null;
+}
+
+function confirmReset() {
+  const prev = document.activeElement;
+  const box = document.createElement("div");
+  box.className = "modal-scrim";
+  box.innerHTML = `<div class="modal" role="alertdialog" aria-modal="true" aria-labelledby="rsT" aria-describedby="rsD">
+    <span class="modal-ic">${ic("history")}</span>
+    <h2 id="rsT">Reset your progress?</h2>
+    <p id="rsD">This clears <b>${doneLessons()} completed lesson${doneLessons() === 1 ? "" : "s"}</b>, <b>${Object.keys(P.quiz || {}).length} quiz answer${Object.keys(P.quiz || {}).length === 1 ? "" : "s"}</b> and <b>${Object.keys(P.cards || {}).length} known flashcard${Object.keys(P.cards || {}).length === 1 ? "" : "s"}</b>${LOCAL ? "" : " in this browser"}. Your theme stays the same. This can't be undone.</p>
+    <div class="modal-actions">
+      <button class="btn" type="button" data-m="cancel">Keep my progress</button>
+      <button class="btn btn-danger" type="button" data-m="ok">${ic("history")}Reset progress</button>
+    </div>
+  </div>`;
+  const close = () => { box.remove(); document.removeEventListener("keydown", onKey, true); prev?.focus?.(); };
+  const onKey = (e) => {
+    if (e.key === "Escape") { e.preventDefault(); close(); }
+    if (e.key === "Tab") {
+      const f = $$("button", box), i = f.indexOf(document.activeElement);
+      e.preventDefault();
+      f[(i + (e.shiftKey ? f.length - 1 : 1)) % f.length].focus();
+    }
+  };
+  box.addEventListener("click", async (e) => {
+    if (e.target === box || e.target.closest("[data-m=cancel]")) return close();
+    const ok = e.target.closest("[data-m=ok]");
+    if (!ok) return;
+    ok.disabled = true;
+    try {
+      await resetProgress();
+      close();
+      location.hash === "#/home" ? render() : (location.hash = "#/home");
+      toast("Progress reset. Fresh start!", "history");
+    } catch (err) {
+      ok.disabled = false;
+      toast(`Couldn't reset: ${err.message}`, "alert");
+    }
+  });
+  document.addEventListener("keydown", onKey, true);
+  document.body.append(box);
+  $("[data-m=cancel]", box).focus();
 }
 
 async function getJson(url) {
@@ -165,12 +248,13 @@ function renderSide(route) {
   side.innerHTML = `
     <a class="brand" href="#/home">
       <span class="brand-mark">${ic("mark-github")}</span>
-      <span><div class="brand-title">GitHub Enterprise Academy</div><div class="brand-sub">Solutions Engineer track</div></span>
+      <span><div class="brand-title">${TITLE}</div><div class="brand-sub">Learn as you go</div></span>
     </a>
     <div class="side-progress">
       <div class="row"><span>Your progress</span><span>${Math.round(pct * 100)}%</span></div>
       <div class="bar"><i style="--p:${pct}"></i></div>
       <div class="row" style="margin-top:6px;font-weight:500"><span>${doneLessons()} / ${totalLessons} lessons</span><span>${quizRight()} / ${QUIZZES.length} quizzes</span></div>
+      <div class="side-progress-foot"><span title="${LOCAL ? "Saved to your Copilot folder, so it survives restarts" : "Saved in this browser"}">${ic("check-circle")}Saved automatically</span><button type="button" class="link-btn" id="resetBtn">${ic("history")}Reset</button></div>
     </div>
     <nav class="side-nav">
       <a class="nav-item ${route.name === "home" ? "active" : ""}" href="#/home"><span class="nav-num">${ic("home")}</span><span class="nav-text">Welcome</span></a>
@@ -192,6 +276,7 @@ function renderSide(route) {
       <a class="icon-btn" href="https://docs.github.com/en/enterprise-cloud@latest" target="_blank" rel="noopener" title="GitHub Enterprise Cloud docs" aria-label="GitHub docs">${ic("link-external")}</a>
       <a class="side-ver" href="#/whatsnew" title="Version and update status">${META ? `v${esc(META.current)} · Facts checked<br>${esc(fmtMonth(META.factsChecked) || "Dec 2026")}` : "Facts checked<br>Dec 2026"}</a>
     </div>`;
+  $("#resetBtn").onclick = confirmReset;
   $("#themeBtn").onclick = () => {
     const dark = document.documentElement.classList.contains("dark");
     P.prefs.theme = dark ? "light" : "dark";
@@ -229,7 +314,7 @@ function renderHome() {
     <div class="hero-inner">
       <div>
         <span class="chip green">${ic("mortar-board")}Learn as you go · ${MODULES.length} modules</span>
-        <h1 style="margin-top:14px">Everything a GitHub Solutions Engineer needs to know about <span style="color:var(--g6)">GitHub Enterprise</span></h1>
+        <h1 style="margin-top:14px">Everything a Solutions Engineer needs to know about <span style="color:var(--g6)">GitHub Enterprise</span></h1>
         <p class="lead">Short, friendly lessons with real screenshots, interactive diagrams and quick checks — from licensing and identity to Advanced Security, policies, budgets and Copilot.</p>
         <div class="chips" style="margin-top:20px">
           <a class="btn btn-primary" href="${next || `#/m/${firstOpen.id}`}">${ic(next ? "play" : "rocket")}${next ? "Continue where you left off" : "Start learning"}</a>
@@ -335,7 +420,7 @@ function renderBlock(b, ctx) {
     case "table": return `<div class="tbl-wrap"><table class="tbl"><thead><tr>${b.head.map((h) => `<th>${md(h)}</th>`).join("")}</tr></thead><tbody>${b.rows.map((r) => `<tr>${r.map((c) => `<td>${cell(c)}</td>`).join("")}</tr>`).join("")}</tbody></table></div>`;
     case "shot": return `<figure class="shot">
         <div class="shot-bar"><i></i><i></i><i></i><span class="url">${esc(b.url || "github.com")}</span></div>
-        <div class="shot-img" role="button" tabindex="0" aria-label="Enlarge screenshot"><img src="shots/${esc(b.src)}.png" alt="${esc(String(b.cap).replace(/\*\*|`/g, ""))}" loading="lazy"><span class="zoom">${ic("search")}Click to zoom</span></div>
+        <div class="shot-img" role="button" tabindex="0" aria-label="Enlarge screenshot"><img src="shots/${esc(b.src)}.png" data-fallback="${PAGES_URL}shots/${esc(b.src)}.png" alt="${esc(String(b.cap).replace(/\*\*|`/g, ""))}" loading="lazy"><span class="zoom">${ic("search")}Click to zoom</span></div>
         <figcaption><span>${md(b.cap)}</span>${b.doc ? `<span class="src">Source: <a href="${esc(b.doc)}" target="_blank" rel="noopener">GitHub Docs</a> · CC BY 4.0</span>` : ""}</figcaption>
       </figure>`;
     case "diagram": return `<div class="diagram"><div class="diagram-head"><span class="dh-icon">${ic("zap")}</span><b>${esc(b.title)}</b><span class="hint">${ic("sparkle-fill")}${esc(b.hint || "Interactive")}</span></div><div class="diagram-body" data-dg="${esc(b.id)}"></div></div>`;
@@ -571,7 +656,7 @@ view.addEventListener("submit", async (e) => {
   const input = $("#askInput"), q = input.value.trim();
   if (!q || ROUTE.name !== "lesson") return;
   const l = ROUTE.mod.lessons[ROUTE.li];
-  const prompt = `I'm studying the GitHub Enterprise Academy lesson "${l.title}" (module: ${ROUTE.mod.title}). Explain simply, as if I'm new to GitHub Enterprise and preparing to be a Solutions Engineer: ${q}`;
+  const prompt = `I'm studying the lesson "${l.title}" in the "${TITLE}" course (module: ${ROUTE.mod.title}). Explain simply, as if I'm new to GitHub Enterprise and preparing to be a Solutions Engineer: ${q}`;
   try {
     const r = await fetch("api/ask", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ prompt }) });
     if (!r.ok) throw new Error();
@@ -607,6 +692,15 @@ function answer(opt) {
   if (arena) { QA.answered = true; $("#qaNext").disabled = false; }
   renderSide(ROUTE);
 }
+
+// Copies installed from a gist have no binary files, so load screenshots
+// from the public web edition instead.
+document.addEventListener("error", (e) => {
+  const img = e.target;
+  if (img?.tagName !== "IMG" || !img.dataset.fallback || img.dataset.fellBack) return;
+  img.dataset.fellBack = "1";
+  img.src = img.dataset.fallback;
+}, true);
 
 function lightbox(img) {
   if (!img) return;
@@ -652,8 +746,9 @@ function enhance() {
 
 // ---------- stay current: changelog, updates, sharing ----------
 const INSTALL = {
-  ask: `Install the GHE Academy canvas for me: download ${RELEASE_ZIP}, unzip it into my Copilot extensions folder (~/.copilot/extensions), then reload extensions and open the ghe-academy canvas.`,
+  ask: `Install the Copilot canvas extension from ${INSTALL_URL} (name it ghe-academy), then open the ghe-academy canvas.`,
   mac: `mkdir -p ~/.copilot/extensions && curl -fsSL ${RELEASE_ZIP} -o /tmp/ghe-academy.zip && unzip -oq /tmp/ghe-academy.zip -d ~/.copilot/extensions`,
+  gist: `Install the Copilot canvas extension from the gist ${GIST_URL} (name it ghe-academy), then open the ghe-academy canvas.`,
   win: `$d = "$HOME\\.copilot\\extensions"; New-Item -ItemType Directory -Force $d | Out-Null; Invoke-WebRequest ${RELEASE_ZIP} -OutFile "$env:TEMP\\ghe-academy.zip"; Expand-Archive -Force "$env:TEMP\\ghe-academy.zip" $d`,
 };
 const WN = { type: "all", mod: "", q: "", seenAtEntry: null };
@@ -781,13 +876,13 @@ function renderShare() {
     crumbs: [["", "Stay current"]],
     icon: "share",
     title: "Share & download",
-    lead: "Give anyone their own copy. Send a link to the web edition, or install it in the GitHub Copilot app, where it keeps itself up to date.",
-    chips: [["globe", "Web link", true], ["copilot", "Copilot app canvas"], ["download", "Zip download"]],
+    lead: "Everything here is public, so anyone can use it, including people outside your GitHub org such as Microsoft colleagues. Send the web link, or have them install it in the GitHub Copilot app, where it keeps itself up to date.",
+    chips: [["globe", "Public web link", true], ["copilot", "Copilot app canvas"], ["file-code", "Gist"], ["download", "Zip download"]],
   })}
   <div class="page page-enter">
     <div class="share-grid">
       <section class="share-card reveal">
-        <div class="sc-head"><span class="sc-ic">${ic("globe")}</span><div><b>Web edition</b><span>Opens in any browser. Nothing to install; progress saves in that browser.</span></div></div>
+        <div class="sc-head"><span class="sc-ic">${ic("globe")}</span><div><b>Web edition</b><span>The easiest way to share. Opens in any browser with no sign-in and nothing to install; progress saves in that browser.</span></div></div>
         <div class="url-box"><code>${esc(url)}</code><button class="btn btn-sm" type="button" data-act="copy" data-copy="${esc(url)}">${ic("copy")}Copy link</button></div>
         <a class="btn btn-ghost btn-sm" href="${esc(url)}" target="_blank" rel="noopener">${ic("link-external")}Open web edition</a>
       </section>
@@ -798,16 +893,18 @@ function renderShare() {
       </section>
     </div>
     <section class="share-card wide reveal">
-      <div class="sc-head"><span class="sc-ic">${ic("copilot")}</span><div><b>Install in the GitHub Copilot app</b><span>Becomes a canvas in the Canvases list. It checks GitHub every 6 hours and installs lesson updates automatically.</span></div></div>
+      <div class="sc-head"><span class="sc-ic">${ic("copilot")}</span><div><b>Install in the GitHub Copilot app</b><span>Becomes a canvas in the Canvases list, with progress saved across restarts. It checks GitHub every 6 hours and installs lesson updates automatically.</span></div></div>
       <div class="tabs" role="tablist">
         <button class="tab on" type="button" role="tab" data-tab="ask">${ic("copilot")}Ask Copilot</button>
+        <button class="tab" type="button" role="tab" data-tab="gist">${ic("file-code")}From the gist</button>
         <button class="tab" type="button" role="tab" data-tab="mac">${ic("terminal")}macOS / Linux</button>
         <button class="tab" type="button" role="tab" data-tab="win">${ic("terminal")}Windows</button>
       </div>
-      ${["ask", "mac", "win"].map((k, n) => `<div class="tab-panel" data-panel="${k}" ${n ? "hidden" : ""}>
-        <div class="codeblock"><div class="cb-head">${ic(k === "ask" ? "copilot" : "terminal")}${k === "ask" ? "Paste into any Copilot chat" : k === "mac" ? "Terminal" : "PowerShell"}<button class="cb-copy" type="button">${ic("copy")}Copy</button></div><pre><code>${esc(INSTALL[k])}</code></pre></div>
+      ${["ask", "gist", "mac", "win"].map((k, n) => `<div class="tab-panel" data-panel="${k}" ${n ? "hidden" : ""}>
+        ${k === "gist" ? `<p class="upd-sub" style="margin:0 0 10px">A public gist holds the canvas code: <a href="${GIST_URL}" target="_blank" rel="noopener">${esc(GIST_URL.replace("https://", ""))}</a>. Screenshots load from the web edition until the first update check adds them locally.</p>` : ""}
+        <div class="codeblock"><div class="cb-head">${ic(k === "mac" || k === "win" ? "terminal" : "copilot")}${k === "mac" ? "Terminal" : k === "win" ? "PowerShell" : "Paste into any Copilot chat"}<button class="cb-copy" type="button">${ic("copy")}Copy</button></div><pre><code>${esc(INSTALL[k])}</code></pre></div>
       </div>`).join("")}
-      <p class="upd-sub" style="margin:10px 0 0">After installing from a terminal, ask Copilot to <b>reload extensions</b>, then open <b>GitHub Enterprise Academy</b> from Canvases.</p>
+      <p class="upd-sub" style="margin:10px 0 0">After installing from a terminal, ask Copilot to <b>reload extensions</b>, then open <b>${TITLE}</b> from Canvases.</p>
     </section>
     <div class="section-title"><h2>How updates reach everyone</h2><span>Reviewed by a person, delivered automatically</span></div>
     <div class="flow-steps">
@@ -876,7 +973,7 @@ async function runAction(a) {
     } else if (act === "reveal") {
       await postJson("api/reveal");
     } else if (act === "ask-reload") {
-      await postJson("api/ask", { prompt: "Please reload Copilot extensions (extensions_reload) so the GitHub Enterprise Academy update finishes installing, then reopen the ghe-academy canvas." });
+      await postJson("api/ask", { prompt: `Please reload Copilot extensions (extensions_reload) so the "${TITLE}" academy update finishes installing, then reopen the ghe-academy canvas.` });
       toast("Asked Copilot — check the chat", "copilot");
     }
   } catch (err) {
@@ -925,7 +1022,7 @@ function parse(hash) {
   if (["glossary", "flashcards", "quiz", "cheatsheet", "whatsnew", "share"].includes(parts[0])) return { name: parts[0] };
   return { name: "home" };
 }
-const TITLES = { home: "GitHub Enterprise Academy", glossary: "Glossary", flashcards: "Flashcards", quiz: "Quiz arena", cheatsheet: "Cheat sheet", whatsnew: "What's new", share: "Share & download" };
+const TITLES = { home: TITLE, glossary: "Glossary", flashcards: "Flashcards", quiz: "Quiz arena", cheatsheet: "Cheat sheet", whatsnew: "What's new", share: "Share & download" };
 
 function render() {
   const prevName = ROUTE?.name;
@@ -946,7 +1043,7 @@ function render() {
   view.innerHTML = html;
   main.scrollTop = 0;
   $(".topbar b").textContent = r.mod ? r.mod.title : TITLES[r.name];
-  document.title = `${r.name === "lesson" ? r.mod.lessons[r.li].title : r.mod ? r.mod.title : TITLES[r.name]} · GitHub Enterprise Academy`;
+  document.title = r.name === "home" ? TITLE : `${r.name === "lesson" ? r.mod.lessons[r.li].title : r.mod ? r.mod.title : TITLES[r.name]} · ${TITLE}`;
 
   if (r.name === "glossary") { fillGlossary(); $("#glossSearch").oninput = (e) => fillGlossary(e.target.value); }
   if (r.name === "flashcards") drawFlashcard();
@@ -980,7 +1077,7 @@ function connectEvents() {
       await loadMeta();
       renderBanner();
       if (ROUTE?.name === "whatsnew") render();
-    } else if (ev.type === "reload") {
+    } else if (ev.type === "reload" && !(ev.from && ev.from === INSTANCE)) {
       await loadProgress();
       applyTheme();
       render();

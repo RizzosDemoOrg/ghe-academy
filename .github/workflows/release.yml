@@ -42,4 +42,4 @@ jobs:
             exit 0
           fi
           node scripts/package.mjs
-          gh release create "v$VERSION" dist/ghe-academy.zip --title "GHE Academy v$VERSION" --notes-file notes.md --latest
+          gh release create "v$VERSION" dist/ghe-academy.zip --title "Everything a Solutions Engineer needs to know about GitHub Enterprise v$VERSION" --notes-file notes.md --latest

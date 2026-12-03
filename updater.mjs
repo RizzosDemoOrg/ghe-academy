@@ -156,8 +156,16 @@ export function createUpdater({ root, artifactDir, log = () => {}, broadcast = (
         const remote = validateManifest(JSON.parse(remoteText));
         const latest = { version: remote.version, released: remote.released, factsChecked: remote.factsChecked, notes: remote.notes || [], ref };
         if (compareVersions(remote.version, current) <= 0) {
+          // Same release but some lesson assets are absent (copies installed
+          // from a gist have no screenshots or fonts): restore just those.
+          const missing = gitMode || !settings.autoUpdate || compareVersions(remote.version, current) < 0 ? []
+            : Object.keys(remote.files).filter((p) => !isEngine(p) && !existsSync(join(root, p)));
+          if (missing.length) {
+            await install(settings.source, ref, remote, { changed: missing, removed: [] }, remoteText);
+            log(`GHE Academy restored ${missing.length} missing lesson file${missing.length === 1 ? "" : "s"}.`, { ephemeral: true });
+          }
           await saveState({ lastCheck: checkedAt, lastError: null, latest, pending: null });
-          return { status: "up-to-date", current, latest };
+          return { status: "up-to-date", current, latest, ...(missing.length ? { restored: missing.length } : {}) };
         }
         const plan = await planUpdate(root, local, remote);
         const pending = { version: remote.version, notes: latest.notes, files: plan.changed.length + plan.removed.length, engine: plan.engine, gitMode };

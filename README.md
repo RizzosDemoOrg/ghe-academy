@@ -1,6 +1,7 @@
-# GHE Academy
+# Everything a Solutions Engineer needs to know about GitHub Enterprise
 
-A friendly, learn-as-you-go course on **GitHub Enterprise** for Solutions
+*GHE Academy*: 
+a friendly, learn-as-you-go course on **GitHub Enterprise** for Solutions
 Engineers and anyone new to it: licensing, billing and budgets, identity and
 IdPs, roles, policies, GitHub Advanced Security, Actions, Copilot, audit,
 GitHub Enterprise Server and migrations.
@@ -9,21 +10,33 @@ GitHub Enterprise Server and migrations.
 - 18 interactive diagrams and 43 real screenshots from GitHub Docs
 - Flashcards, a quiz arena, a glossary and a cheat sheet
 - A **What's new** page that maps the GitHub Changelog to the lessons it affects
-- Progress is saved as you go
+- Progress saves as you go, survives restarts, and can be reset from the sidebar
+
+Everything here is public: anyone can open the web edition or install the
+canvas, including people outside your GitHub organization (for example a
+Microsoft colleague). No GitHub sign-in is needed.
 
 ## Open it
 
 | | How | Updates |
 |---|---|---|
 | **Web edition** | https://rizzosdemoorg.github.io/ghe-academy/ | Always the latest published version |
-| **GitHub Copilot app canvas** | Install below, then open *GitHub Enterprise Academy* from **Canvases** | Checks every 6 hours, installs lesson updates automatically |
+| **GitHub Copilot app canvas** | Install below, then open *Everything a Solutions Engineer needs to know about GitHub Enterprise* from **Canvases** | Checks every 6 hours, installs lesson updates automatically |
 | **Offline zip** | [Download the latest release](https://github.com/RizzosDemoOrg/ghe-academy/releases/latest/download/ghe-academy.zip) | Updates itself once installed as a canvas |
 
 ## Install in the GitHub Copilot app
 
 **Easiest:** paste this into any Copilot chat.
 
-> Install the GHE Academy canvas for me: download https://github.com/RizzosDemoOrg/ghe-academy/releases/latest/download/ghe-academy.zip, unzip it into my Copilot extensions folder (~/.copilot/extensions), then reload extensions and open the ghe-academy canvas.
+> Install the Copilot canvas extension from https://github.com/RizzosDemoOrg/ghe-academy/tree/main (name it ghe-academy), then open the ghe-academy canvas.
+
+**From the gist:** the canvas code is also in a public gist,
+<https://gist.github.com/RizvanRashik/44e93c8f24cf6c9f1a5286aa50b8e14c>. Ask Copilot:
+
+> Install the Copilot canvas extension from the gist https://gist.github.com/RizvanRashik/44e93c8f24cf6c9f1a5286aa50b8e14c (name it ghe-academy), then open the ghe-academy canvas.
+
+Gists hold text only, so a gist install loads screenshots from the web edition
+until its first update check (about a minute after it starts) downloads them.
 
 **macOS / Linux**
 
@@ -37,11 +50,20 @@ mkdir -p ~/.copilot/extensions && curl -fsSL https://github.com/RizzosDemoOrg/gh
 $d = "$HOME\.copilot\extensions"; New-Item -ItemType Directory -Force $d | Out-Null; Invoke-WebRequest https://github.com/RizzosDemoOrg/ghe-academy/releases/latest/download/ghe-academy.zip -OutFile "$env:TEMP\ghe-academy.zip"; Expand-Archive -Force "$env:TEMP\ghe-academy.zip" $d
 ```
 
-Then ask Copilot to **reload extensions** and open **GitHub Enterprise Academy**
+Then ask Copilot to **reload extensions** and open **Everything a Solutions Engineer needs to know about GitHub Enterprise**
 from the Canvases list.
 
 Prefer git? `git clone https://github.com/RizzosDemoOrg/ghe-academy ~/.copilot/extensions/ghe-academy`.
 A git checkout never updates itself; run `git pull` to update.
+
+## Progress
+
+- In the Copilot app, progress is saved to
+  `~/.copilot/extensions/ghe-academy/artifacts/progress.json`, so it survives
+  restarts and updates. The web edition saves progress in that browser.
+- **Reset** (under the progress bar in the sidebar) clears lessons, quiz answers
+  and known flashcards after you confirm. Your theme is kept. You can also ask
+  Copilot to run the canvas's `reset_progress` action.
 
 ## How it stays current
 

@@ -6,7 +6,7 @@ import { homedir, platform } from "node:os";
 import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { createFeed } from "./feed.mjs";
-import { ARTIFACT_DIR, createAcademyServer, readBody, readProgress, sendJson, writeProgress } from "./server.mjs";
+import { ARTIFACT_DIR, createAcademyServer, readBody, readProgress, resetProgress, sendJson } from "./server.mjs";
 import { MODULES } from "./ui/content/index.mjs";
 import { createUpdater } from "./updater.mjs";
 import { zipDirectory } from "./zip.mjs";
@@ -14,6 +14,7 @@ import { zipDirectory } from "./zip.mjs";
 const ROOT = dirname(fileURLToPath(import.meta.url));
 const PAGES = ["home", "whatsnew", "share", "glossary", "flashcards", "quiz", "cheatsheet"];
 const RELEASE_ZIP = "https://github.com/RizzosDemoOrg/ghe-academy/releases/latest/download/ghe-academy.zip";
+const TITLE = "Everything a Solutions Engineer needs to know about GitHub Enterprise";
 const TARGET_SCHEMA = {
     type: "object",
     additionalProperties: false,
@@ -89,7 +90,8 @@ async function shareInfo() {
         releaseZip: RELEASE_ZIP,
         installMac: `mkdir -p ~/.copilot/extensions && curl -fsSL ${RELEASE_ZIP} -o /tmp/ghe-academy.zip && unzip -oq /tmp/ghe-academy.zip -d ~/.copilot/extensions`,
         installWindows: `$d="$HOME\\.copilot\\extensions"; New-Item -ItemType Directory -Force $d | Out-Null; Invoke-WebRequest ${RELEASE_ZIP} -OutFile "$env:TEMP\\ghe-academy.zip"; Expand-Archive -Force "$env:TEMP\\ghe-academy.zip" $d`,
-        askCopilot: `Install the GHE Academy canvas: download ${RELEASE_ZIP}, unzip it into my Copilot extensions folder (~/.copilot/extensions), then reload extensions and open the ghe-academy canvas.`,
+        installFromRepo: `https://github.com/${s.repo}/tree/${s.branch}`,
+        askCopilot: `Install the Copilot canvas extension from https://github.com/${s.repo}/tree/${s.branch} (name it ghe-academy), then open the ghe-academy canvas.`,
     };
 }
 
@@ -138,7 +140,7 @@ session = await joinSession({
         definitions: [
             createCanvas({
                 id: "ghe-academy",
-                displayName: "GitHub Enterprise Academy",
+                displayName: TITLE,
                 description: "Learn-as-you-go GitHub Enterprise course for Solutions Engineers: licensing, identity, policies, GHAS, budgets, Copilot and more, with interactive diagrams and quizzes.",
                 inputSchema: TARGET_SCHEMA,
                 actions: [
@@ -208,10 +210,9 @@ session = await joinSession({
                         description: "Clear lesson, quiz and flashcard progress (keeps display preferences).",
                         inputSchema: { type: "object", additionalProperties: false, required: ["confirm"], properties: { confirm: { const: true } } },
                         handler: async () => {
-                            const prev = await readProgress();
-                            await writeProgress({ version: 1, lessons: {}, quiz: {}, cards: {}, last: null, prefs: { theme: prev.prefs?.theme } });
+                            const { resetAt } = await resetProgress();
                             academy.broadcast({ type: "reload", message: "Progress reset" });
-                            return { reset: true };
+                            return { reset: true, resetAt };
                         },
                     },
                 ],
@@ -219,7 +220,7 @@ session = await joinSession({
                     const route = routeFor(ctx.input || {});
                     const { url } = await academy.ensureServer();
                     open.add(ctx.instanceId);
-                    return { url: `${url}?instance=${encodeURIComponent(ctx.instanceId)}${route}`, title: "GitHub Enterprise Academy" };
+                    return { url: `${url}?instance=${encodeURIComponent(ctx.instanceId)}${route}`, title: TITLE };
                 },
                 onClose: async (ctx) => {
                     open.delete(ctx.instanceId);
