@@ -1,12 +1,12 @@
 {
   "name": "ghe-academy",
-  "version": "1.1.3",
+  "version": "1.1.4",
   "released": "2026-12-03",
   "factsChecked": "2026-12-03",
   "repo": "RizzosDemoOrg/ghe-academy",
   "webUrl": "https://rizzosdemoorg.github.io/ghe-academy/",
   "notes": [
-    "Black GitHub logo on a light green header."
+    "Sidebar GitHub logo is now white on black."
   ],
   "files": {
     "extension.mjs": {
@@ -238,8 +238,8 @@
       "sha256": "856e2377c44cfa7ec7227c99f326c7796348877e1aa641c07aca8241cfd5a225"
     },
     "ui/styles.css": {
-      "size": 71140,
-      "sha256": "06867bb1f0ae4312e6f74b5805d15666c36656da1855388022c0086d42cff519"
+      "size": 71226,
+      "sha256": "fd070bdb7e3fc51d109edcb4a207c1dea3dbf21c128ac239279779b6f4faa944"
     },
     "ui/util.js": {
       "size": 1053,

@@ -55,20 +55,21 @@ svg.oct { width: 1em; height: 1em; fill: currentColor; vertical-align: -.125em; 
 .brand { display: block; padding: 16px 16px 12px; text-decoration: none; color: var(--text); container-type: inline-size; }
 .brand-logo {
   position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; gap: clamp(8px, 4cqi, 14px);
-  width: 100%; padding: clamp(12px, 6cqi, 18px) clamp(14px, 7cqi, 22px); border-radius: 14px; color: #0d1117;
-  background: radial-gradient(120% 140% at 0% 0%, #fff 0%, transparent 55%), linear-gradient(135deg, #e7f6eb 0%, #c9edd4 100%);
-  box-shadow: 0 10px 22px -12px var(--g6), inset 0 1px 0 rgba(255,255,255,.75);
+  width: 100%; padding: clamp(12px, 6cqi, 18px) clamp(14px, 7cqi, 22px); border-radius: 14px; color: #fff;
+  background: radial-gradient(120% 140% at 0% 0%, #2d333b 0%, transparent 60%), linear-gradient(135deg, #161b22 0%, #010409 100%);
+  box-shadow: 0 10px 22px -12px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.08);
   transition: transform .25s var(--ease), box-shadow .25s var(--ease);
 }
 .brand-logo::after {
   content: ""; position: absolute; inset: 0; pointer-events: none;
-  background: linear-gradient(110deg, transparent 35%, rgba(255,255,255,.22) 50%, transparent 65%);
+  background: linear-gradient(110deg, transparent 35%, rgba(255,255,255,.12) 50%, transparent 65%);
   transform: translateX(-120%); transition: transform .8s var(--ease);
 }
-.brand:hover .brand-logo { transform: translateY(-1px); box-shadow: 0 14px 26px -12px var(--g6), inset 0 1px 0 rgba(255,255,255,.22); }
+:root.dark .brand-logo { box-shadow: 0 0 0 1px #30363d, 0 10px 22px -12px #000; }
+.brand:hover .brand-logo { transform: translateY(-1px); box-shadow: 0 14px 26px -12px rgba(0,0,0,.7), inset 0 1px 0 rgba(255,255,255,.12); }
 .brand:hover .brand-logo::after { transform: translateX(120%); }
 .brand-octo { width: clamp(28px, 15cqi, 44px); height: auto; aspect-ratio: 1; fill: currentColor; flex: none; filter: drop-shadow(0 2px 4px rgba(0,0,0,.18)); }
-.brand-word { font-weight: 800; font-size: clamp(24px, 13cqi, 40px); line-height: 1; letter-spacing: -.035em; font-stretch: 110%; text-shadow: 0 1px 1px rgba(255,255,255,.65); }
+.brand-word { font-weight: 800; font-size: clamp(24px, 13cqi, 40px); line-height: 1; letter-spacing: -.035em; font-stretch: 110%; text-shadow: 0 2px 6px rgba(0,0,0,.35); }
 @media (prefers-reduced-motion: reduce) { .brand-logo, .brand-logo::after { transition: none; } }
 .side-progress { margin: 2px 18px 12px; padding: 12px 14px; border-radius: var(--radius-sm); background: var(--g1); border: 1px solid var(--g2); }
 .side-progress .row { display: flex; justify-content: space-between; font-size: 12.5px; color: var(--text-2); font-weight: 600; }
