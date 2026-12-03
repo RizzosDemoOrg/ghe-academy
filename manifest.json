@@ -1,15 +1,12 @@
 {
   "name": "ghe-academy",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "released": "2026-12-03",
   "factsChecked": "2026-12-03",
   "repo": "RizzosDemoOrg/ghe-academy",
   "webUrl": "https://rizzosdemoorg.github.io/ghe-academy/",
   "notes": [
-    "New title: Everything a Solutions Engineer needs to know about GitHub Enterprise.",
-    "Fixed progress being wiped on save in the Copilot app; progress now survives restarts.",
-    "New Reset button under the sidebar progress bar.",
-    "Share publicly: install from the repo or a public gist; gist installs fetch screenshots automatically."
+    "Simpler sidebar header: just the GitHub mark."
   ],
   "files": {
     "extension.mjs": {
@@ -29,8 +26,8 @@
       "sha256": "da259c8bd0de62713ccdcf88910aebca810644f98c2c912bad814fc79ea778df"
     },
     "ui/app.js": {
-      "size": 68032,
-      "sha256": "0f5766bbf3c517e1f5e8020112838950c36220bc9eb34376e88da26e19edc195"
+      "size": 67974,
+      "sha256": "0fddb3d3dab92d72c8e0a712e3bd455044c74325f5637a5f635490c971db655d"
     },
     "ui/content/blocks.mjs": {
       "size": 1423,

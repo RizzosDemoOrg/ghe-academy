@@ -3,6 +3,10 @@
 All notable changes to GHE Academy. Installed copies show these notes on the
 **What's new** page after they update.
 
+## v1.1.1 — 2026-12-03
+
+- Simpler sidebar header: just the GitHub mark.
+
 ## v1.1.0 — 2026-12-03
 
 - New title: **Everything a Solutions Engineer needs to know about GitHub Enterprise**.

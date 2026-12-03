@@ -246,9 +246,8 @@ function renderSide(route) {
   const pct = doneLessons() / totalLessons;
   const activeMod = route.name === "module" || route.name === "lesson" ? route.mod?.id : "";
   side.innerHTML = `
-    <a class="brand" href="#/home">
+    <a class="brand" href="#/home" aria-label="${TITLE}: home" title="${TITLE}">
       <span class="brand-mark">${ic("mark-github")}</span>
-      <span><div class="brand-title">${TITLE}</div><div class="brand-sub">Learn as you go</div></span>
     </a>
     <div class="side-progress">
       <div class="row"><span>Your progress</span><span>${Math.round(pct * 100)}%</span></div>
