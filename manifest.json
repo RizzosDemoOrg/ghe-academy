@@ -1,12 +1,12 @@
 {
   "name": "ghe-academy",
-  "version": "1.1.5",
+  "version": "1.1.6",
   "released": "2026-12-03",
   "factsChecked": "2026-12-03",
   "repo": "RizzosDemoOrg/ghe-academy",
   "webUrl": "https://rizzosdemoorg.github.io/ghe-academy/",
   "notes": [
-    "Sidebar GitHub logo is 25% shorter."
+    "Softer graphite gradient behind the sidebar GitHub logo."
   ],
   "files": {
     "extension.mjs": {
@@ -239,7 +239,7 @@
     },
     "ui/styles.css": {
       "size": 71236,
-      "sha256": "b8b04f20515ee9df2ab10f7d1160bb98cbba2f7167a842fe5e978372c3040540"
+      "sha256": "16e3e98745791b30c8176959fa3270c56dac956ba0b22613d4e5c2d1622326fb"
     },
     "ui/util.js": {
       "size": 1053,

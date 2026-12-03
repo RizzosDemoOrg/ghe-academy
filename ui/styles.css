@@ -56,8 +56,8 @@ svg.oct { width: 1em; height: 1em; fill: currentColor; vertical-align: -.125em; 
 .brand-logo {
   position: relative; overflow: hidden; display: flex; align-items: center; justify-content: center; gap: clamp(6px, 3cqi, 10.5px);
   width: 100%; padding: clamp(9px, 4.5cqi, 13.5px) clamp(14px, 7cqi, 22px); border-radius: 12px; color: #fff;
-  background: radial-gradient(120% 140% at 0% 0%, #2d333b 0%, transparent 60%), linear-gradient(135deg, #161b22 0%, #010409 100%);
-  box-shadow: 0 10px 22px -12px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.08);
+  background: radial-gradient(120% 140% at 0% 0%, #6e7781 0%, transparent 55%), linear-gradient(135deg, #3d444d 0%, #24292f 100%);
+  box-shadow: 0 10px 22px -12px rgba(0,0,0,.6), inset 0 1px 0 rgba(255,255,255,.18);
   transition: transform .25s var(--ease), box-shadow .25s var(--ease);
 }
 .brand-logo::after {
