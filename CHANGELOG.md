@@ -3,6 +3,10 @@
 All notable changes to GHE Academy. Installed copies show these notes on the
 **What's new** page after they update.
 
+## v1.1.3 — 2026-12-03
+
+- Updated the sidebar GitHub logo to use a black mark and wordmark on a light green background.
+
 ## v1.1.2 — 2026-12-03
 
 - New custom GitHub logo in the sidebar header that fills the space and scales with the sidebar.
