@@ -3,6 +3,10 @@
 All notable changes to GHE Academy. Installed copies show these notes on the
 **What's new** page after they update.
 
+## v1.1.5 — 2026-12-03
+
+- Sidebar GitHub logo is 25% shorter.
+
 ## v1.1.4 — 2026-12-03
 
 - Sidebar GitHub logo is now white on a black background.
