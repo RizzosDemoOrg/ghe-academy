@@ -219,6 +219,7 @@ export const platform = [
             "For EMU, **SSH certificate authorities** let companies issue short-lived SSH certificates.",
             "For CI deploying to clouds, use **OIDC** in Actions — no long-lived secrets (see the Actions module).",
           ]),
+          fresh("Expiring tokens for new apps", "Starting **January 5, 2027**, newly registered GitHub Apps and OAuth apps can only use expiring user access tokens. They expire after eight hours and use a refresh token to get a new one. Tokens already issued are not affected."),
           quiz("What should a customer use for a company-wide automation bot?", ["A classic PAT from an admin", "A shared user account", "A GitHub App", "An SSH key on a laptop"], 2, "A **GitHub App** has its own identity, granular permissions and short-lived tokens — and doesn't consume a license."),
           keys(["Prefer GitHub Apps for automation.", "Fine-grained PATs over classic PATs.", "Use policies to restrict and expire tokens."]),
         ],

@@ -735,7 +735,7 @@ export const DIAGRAMS = {
       r_vnet: ["Larger runners + Azure private networking", "cloud", "GitHub-managed runners placed inside the customer's **Azure virtual network**. No servers to patch."],
       r_static: ["Larger runners with static IPs", "globe", "Runners use IP addresses from a fixed range the firewall can allow."],
       r_self: ["Self-hosted runners in their network", "server", "Run runners next to the resources. Use **ARC** to autoscale and **ephemeral** runners for security."],
-      r_larger: ["Larger runners", "cpu", "GitHub-hosted machines with more CPU and memory, plus GPU and ARM options. Always billed per minute."],
+      r_larger: ["Larger runners", "cpu", "GitHub-hosted machines with more CPU and memory, plus GPU and ARM options. Their cost can use included compute on eligible plans; public-repository use is billed."],
       r_arc: ["Actions Runner Controller (ARC)", "container", "Autoscaling self-hosted runners on Kubernetes, with the customer's own images."],
       r_std: ["Standard GitHub-hosted runners", "check-circle", "Zero maintenance, a fresh VM for every job and included minutes. **The right default.**"],
     };

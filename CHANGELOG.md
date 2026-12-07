@@ -3,6 +3,11 @@
 All notable changes to GHE Academy. Installed copies show these notes on the
 **What's new** page after they update.
 
+## v1.1.7 — 2026-12-07
+
+- Updated Actions included-compute and larger-runner billing facts.
+- Added the upcoming expiring-token rule for newly registered GitHub Apps and OAuth apps.
+
 ## v1.1.6 — 2026-12-03
 
 - Softer graphite gradient behind the sidebar GitHub logo.

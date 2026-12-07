@@ -49,7 +49,7 @@ export const GLOSSARY = [
   g("High availability replica", "A passive GHES copy kept in sync; promote with ghe-repl-promote on failure.", "ghes"),
   g("Identity provider (IdP)", "The company's central identity system, e.g. Entra ID, Okta or PingFederate.", "identity"),
   g("IP allow list", "Restricts access to enterprise resources to approved IP ranges.", "policies"),
-  g("Larger runners", "GitHub-hosted runners with more resources, static IPs or Azure private networking. Always billed.", "actions"),
+  g("Larger runners", "GitHub-hosted runners with more resources, static IPs or Azure private networking. On GitHub Team and Enterprise Cloud, their cost can use included compute; public-repository use is billed.", "actions"),
   g("License sync", "Counts users on both GHES and GHEC as a single license.", "ghes"),
   g("Management Console", "The GHES web UI for appliance-level settings.", "ghes"),
   g("Mannequin", "Placeholder author for migrated activity, later reclaimed by a real user.", "migrate"),
@@ -78,7 +78,7 @@ export const GLOSSARY = [
 export const CHEATSHEET = [
   { title: "Plans & prices (list)", icon: "credit-card", items: [
     "GitHub Enterprise: **$21** / user / month",
-    "Includes **50,000** Actions minutes and **50 GB** Packages storage",
+    "GHEC includes **$300** Actions compute (about 50,000 Linux minutes) and **50 GB** storage",
     "Secret Protection **$19**, Code Security **$30** per active committer",
     "Copilot Business **$19** (1,900 credits); Enterprise **$39** (3,900)",
     "1 AI credit = **$0.01**; completions are free",
@@ -121,8 +121,8 @@ export const CHEATSHEET = [
     "Cost centers for chargeback (Azure billing option)",
   ] },
   { title: "Actions", icon: "workflow", items: [
-    "Windows **2×**, macOS **10×** included minutes",
-    "Larger runners always billed",
+    "Runner costs draw from a dollar allowance at different per-minute rates",
+    "Larger runners can use included compute on eligible plans; public-repo use is billed",
     "OIDC for short-lived cloud credentials",
     "Azure private networking = larger runners only",
   ] },
