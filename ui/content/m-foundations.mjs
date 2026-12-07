@@ -85,7 +85,7 @@ export const foundations = [
           p("GitHub sells three main plans for organizations. Most companies you'll work with are on, or moving to, **GitHub Enterprise**."),
           table(["", "Free", "Team", "Enterprise"], [
             ["List price", "$0", "$4 / user / month", "$21 / user / month"],
-            ["Actions minutes / month", "2,000", "3,000", "50,000"],
+            ["Included Actions compute / month", "$12", "$18", "$300 (GHEC)"],
             ["Packages storage", "500 MB", "2 GB", "50 GB"],
             ["Branch protection on private repos", "—", "✓", "✓"],
             ["SAML single sign-on", "—", "—", "✓"],
@@ -99,7 +99,7 @@ export const foundations = [
           fresh("New: Copilot access with Enterprise", "GitHub's pricing page now notes that Enterprise *includes access to GitHub Copilot*. Under the new **Copilot access** model, users with a GitHub Enterprise Cloud license pay a $0 Copilot seat charge and only pay for what they use. You'll learn the details in the Copilot module."),
           warn("Add-ons are separate", "**GitHub Advanced Security** (Secret Protection and Code Security) and **Copilot** usage are bought on top of the base plan. Customers often forget this when budgeting."),
           quiz("A customer needs SAML SSO and wants some teams on-prem. Which plan?", ["Free", "Team", "Enterprise", "Any plan with an add-on"], 2, "Only **Enterprise** offers SAML SSO and the self-hosted GitHub Enterprise Server option — and one license covers both."),
-          keys(["Enterprise: $21/user/month list, 50,000 Actions minutes, 50 GB Packages.", "One license covers cloud and server.", "GHAS and Copilot usage are add-ons."]),
+          keys(["Enterprise: $21/user/month list; GHEC includes $300 Actions compute (about 50,000 standard Linux minutes) and 50 GB storage.", "One license covers cloud and server.", "GHAS and Copilot usage are add-ons."]),
         ],
       },
       {
@@ -344,7 +344,7 @@ export const foundations = [
         blocks: [
           p("Beyond licenses, several products are billed by how much you use them — called **metered** products:"),
           table(["Product", "What's measured"], [
-            ["GitHub Actions", "Runner minutes beyond the included allowance (larger runners are always billed)"],
+            ["GitHub Actions", "Runner compute beyond the included dollar allowance; larger runners can use it on eligible plans"],
             ["GitHub Packages", "Storage and data transfer beyond the allowance"],
             ["GitHub Codespaces", "Compute hours and storage"],
             ["Git LFS", "Large-file storage and bandwidth"],
