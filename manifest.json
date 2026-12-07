@@ -1,12 +1,13 @@
 {
   "name": "ghe-academy",
-  "version": "1.1.6",
-  "released": "2026-12-03",
-  "factsChecked": "2026-12-03",
+  "version": "1.1.7",
+  "released": "2026-12-07",
+  "factsChecked": "2026-12-07",
   "repo": "RizzosDemoOrg/ghe-academy",
   "webUrl": "https://rizzosdemoorg.github.io/ghe-academy/",
   "notes": [
-    "Softer graphite gradient behind the sidebar GitHub logo."
+    "Updated Actions included-compute and larger-runner billing facts.",
+    "Added the upcoming expiring-token rule for newly registered GitHub Apps and OAuth apps."
   ],
   "files": {
     "extension.mjs": {
@@ -34,28 +35,28 @@
       "sha256": "35f33398073362fa75df725c139c1dddefcfde9b7f9b8392282a9433917ef1fa"
     },
     "ui/content/index.mjs": {
-      "size": 11410,
-      "sha256": "3b140c317a5077c8e4052b5c0345368f65e50c116216c9903c6c1622a9d9f4e9"
+      "size": 11604,
+      "sha256": "24ecefbe4e78947415381623a176abdfc4753316ac38dded7674266ea32a3a5e"
     },
     "ui/content/m-foundations.mjs": {
-      "size": 34885,
-      "sha256": "04246b238426eb22d4a7f2d432ec9b7881b5c78c4462df41e992aadc33594cf4"
+      "size": 34964,
+      "sha256": "51b8d24641f004137d87500b84be5ddfd42c39428d4e8d1ad4466282618d2e49"
     },
     "ui/content/m-ops.mjs": {
-      "size": 37073,
-      "sha256": "bf0d25e1ad31b6e4a476cdb5035ecb4553cc550141c4f7b2a509af8274a42326"
+      "size": 37417,
+      "sha256": "3d1deb7a831a5b252aab8b95cf1ac6d8d4f248270cc60541628ab5bbf9692d47"
     },
     "ui/content/m-platform.mjs": {
-      "size": 39081,
-      "sha256": "bd005394faa194bda3143118faa9ffcb50613d88514038f0489ff50c7fa46ef7"
+      "size": 39361,
+      "sha256": "604f232a3e36106d26ac145dbf203f5696b425c517f3c8382159b36560c70553"
     },
     "ui/data/feed.json": {
       "size": 63741,
       "sha256": "146418add7abeacb873a777decf4ce64e1e4ffac2a9a39649bf5b155d590694c"
     },
     "ui/diagrams.js": {
-      "size": 57543,
-      "sha256": "67f415b3ad56afa62b891c80766c3023744d790b92d484748bb89eb0710e3d0a"
+      "size": 57605,
+      "sha256": "5c8764ff06de99a3e06a728c0e0feca64af638133f20c3d3996e9573dda8f93a"
     },
     "ui/fonts/MonaSans.woff2": {
       "size": 137252,
